@@ -168,6 +168,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="race.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
 </head>
 <body>
@@ -190,11 +191,12 @@
 
       <!-- Desktop Nav Links -->
       <ul class="nav-links" id="nav-links">
-        <li><a class="nav-link active" href="/" data-page="home"> Home</a></li>
+        <li><a class="nav-link active" href="/" data-page="home">Home</a></li>
         <li><a class="nav-link" href="/#test" data-page="test">Test</a></li>
+        <li><a class="nav-link nav-link-race" href="/#race" data-page="race">🏍️ Bike Race <span class="nav-vip-pill">VIP</span></a></li>
         <li><a class="nav-link" href="/blog/">Blog</a></li>
-        <li><a class="nav-link" href="/#about" data-page="about"> About</a></li>
-        <li><a class="nav-link" href="/#privacy" data-page="privacy"> Privacy</a></li>
+        <li><a class="nav-link" href="/#about" data-page="about">About</a></li>
+        <li><a class="nav-link" href="/#privacy" data-page="privacy">Privacy</a></li>
       </ul>
 
       <!-- Right side controls -->
@@ -212,11 +214,12 @@
 
     <!-- Mobile Dropdown -->
     <div class="mobile-menu" id="mobile-menu">
-      <a class="mobile-link active" href="/" data-page="home"> Home</a>
-      <a class="mobile-link" href="/#test" data-page="test"> Test</a>
+      <a class="mobile-link active" href="/" data-page="home">Home</a>
+      <a class="mobile-link" href="/#test" data-page="test">Test</a>
+      <a class="mobile-link mobile-link-race" href="/#race" data-page="race">🏍️ Bike Race <span class="nav-vip-pill">VIP</span></a>
       <a class="mobile-link" href="/blog/">Blog</a>
-      <a class="mobile-link" href="/#about" data-page="about"> About</a>
-      <a class="mobile-link" href="/#privacy" data-page="privacy"> Privacy</a>
+      <a class="mobile-link" href="/#about" data-page="about">About</a>
+      <a class="mobile-link" href="/#privacy" data-page="privacy">Privacy</a>
     </div>
   </nav>
 
@@ -238,6 +241,9 @@
         <div class="hero-actions">
           <button class="btn btn-primary btn-lg" data-page="test">
              Start Typing Test
+          </button>
+          <button class="btn btn-vip btn-lg" data-page="race">
+             🏍️ Play Bike Race
           </button>
           <button class="btn btn-outline btn-lg" data-page="about">
             Learn More
@@ -276,6 +282,37 @@
             <span class="m-current"> j</span><span class="m-pending">umps over the lazy dog</span>
           </div>
           <div class="mock-bar"><div class="mock-fill"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIP Bike Typing Race Spotlight -->
+    <section class="race-spotlight-wrap" aria-labelledby="spotlight-heading">
+      <div class="race-spotlight-card">
+        <div class="race-spotlight-glow"></div>
+        <div class="race-spotlight-content">
+          <div class="race-spotlight-badge">🏁 NEW ARCADE MODE · VIP EDITION</div>
+          <h2 id="spotlight-heading" class="race-spotlight-title">
+            3D <span class="gradient-text">Bike Typing Race</span>
+          </h2>
+          <p class="race-spotlight-desc">
+            Race against <strong>Ali, Sara &amp; Hamza</strong> on a 3D perspective highway! Every keystroke boosts your superbike forward — hit a wrong key and a roadblock barrier drops in your lane until you smash it with <kbd>Backspace</kbd>.
+          </p>
+          <div class="race-spotlight-chips">
+            <span class="race-chip">🏎️ 4-Lane 3D Highway</span>
+            <span class="race-chip">🚧 Roadblock Recovery</span>
+            <span class="race-chip">🤖 4 AI Bot Speeds</span>
+            <span class="race-chip">🔊 Arcade Sound FX</span>
+          </div>
+        </div>
+        <div class="race-spotlight-action">
+          <div class="race-mini-podium">
+            <div class="mini-racer"><span class="mini-dot" style="background:#e2336b"></span>You <strong>1st</strong></div>
+            <div class="mini-racer"><span class="mini-dot" style="background:#1e88e5"></span>Ali <span>Bot</span></div>
+            <div class="mini-racer"><span class="mini-dot" style="background:#f59e0b"></span>Sara <span>Bot</span></div>
+            <div class="mini-racer"><span class="mini-dot" style="background:#22a55a"></span>Hamza <span>Bot</span></div>
+          </div>
+          <button class="btn btn-vip btn-lg" data-page="race">🏍️ Enter Race Arena →</button>
         </div>
       </div>
     </section>
@@ -664,6 +701,127 @@
   </div>
 
   <!-- ══════════════════════════════
+       PAGE: BIKE TYPING RACE
+  ══════════════════════════════ -->
+  <div class="page" id="page-race">
+    <div class="race-arena">
+
+      <!-- Arena Header -->
+      <div class="race-arena-header">
+        <div class="race-title-block">
+          <span class="race-vip-badge">🏁 VIP ARCADE EDITION</span>
+          <h1 class="race-heading">Bike Typing <span class="gradient-text">Race</span></h1>
+          <p class="race-subheading">Outtype 3 AI riders to the finish bridge. A wrong key drops a barrier — hit <kbd>Backspace</kbd> fast to clear it!</p>
+        </div>
+
+        <div class="race-toolbar">
+          <div class="race-diff-group" role="group" aria-label="Bot difficulty">
+            <button type="button" class="race-diff-btn active" data-wpm="12">Easy <small>12 WPM</small></button>
+            <button type="button" class="race-diff-btn" data-wpm="22">Medium <small>22 WPM</small></button>
+            <button type="button" class="race-diff-btn" data-wpm="38">Hard <small>38 WPM</small></button>
+            <button type="button" class="race-diff-btn" data-wpm="55">Pro <small>55 WPM</small></button>
+          </div>
+          <input type="hidden" id="race-level" value="12" />
+
+          <div class="race-action-group">
+            <button type="button" class="race-sfx-btn" id="race-sfx" aria-pressed="true" title="Toggle arcade sound effects">
+              <span id="race-sfx-icon">🔊</span> <span id="race-sfx-label">SFX On</span>
+            </button>
+            <button type="button" class="btn btn-vip" id="race-start">🏁 Start Race</button>
+            <button type="button" class="btn btn-outline race-reset-btn" id="race-reset" title="New track & text (Tab)">⟳ New Track</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIP Telemetry HUD -->
+      <div class="race-hud-grid">
+        <div class="race-hud-card race-hud-pos" id="race-pos-card">
+          <span class="race-hud-label">Position</span>
+          <span class="race-hud-value" id="race-pos">1st <small>/ 4</small></span>
+        </div>
+        <div class="race-hud-card">
+          <span class="race-hud-label">Live Speed</span>
+          <span class="race-hud-value"><span id="race-wpm">0</span> <small>WPM</small></span>
+        </div>
+        <div class="race-hud-card">
+          <span class="race-hud-label">Accuracy</span>
+          <span class="race-hud-value"><span id="race-acc">100</span><small>%</small></span>
+        </div>
+        <div class="race-hud-card">
+          <span class="race-hud-label">Race Wins · Best</span>
+          <span class="race-hud-value" id="race-best">0 🏆 · 0 <small>WPM</small></span>
+        </div>
+      </div>
+
+      <!-- 3D Highway Stage -->
+      <div class="race-stage" id="race-stage">
+        <canvas id="race-road" width="760" height="440" aria-label="3D Bike Typing Race Track"></canvas>
+
+        <!-- Countdown Overlay -->
+        <div class="race-countdown-overlay" id="race-countdown-overlay" aria-live="polite" hidden>
+          <span class="race-countdown-num" id="race-countdown-num">3</span>
+        </div>
+
+        <!-- Roadblock Alert Pill -->
+        <div class="race-hazard-pill" id="race-hazard-pill" hidden>
+          🚧 BARRIER HIT! Press <kbd>Backspace</kbd> to clear
+        </div>
+
+        <!-- Finish Podium Overlay -->
+        <div class="race-podium-overlay" id="race-podium-overlay" hidden>
+          <div class="race-podium-card">
+            <div class="race-podium-medal" id="race-podium-medal">🥇</div>
+            <h2 class="race-podium-title" id="race-podium-title">1st Place Victory!</h2>
+            <p class="race-podium-sub" id="race-podium-sub">You smoked the competition!</p>
+            <div class="race-podium-stats">
+              <div class="podium-stat"><strong id="podium-wpm">0</strong><span>WPM</span></div>
+              <div class="podium-stat"><strong id="podium-acc">100%</strong><span>Accuracy</span></div>
+              <div class="podium-stat"><strong id="podium-time">0.0s</strong><span>Time</span></div>
+              <div class="podium-stat"><strong id="podium-err">0</strong><span>Barriers</span></div>
+            </div>
+            <div class="race-podium-actions">
+              <button type="button" class="btn btn-vip" id="race-again-btn">🏁 Race Again</button>
+              <button type="button" class="btn btn-outline" id="race-podium-close">View Track</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Typing Deck -->
+      <div class="race-deck" id="race-deck">
+        <div class="race-deck-top">
+          <p id="race-msg" class="race-status-pill" role="status">Press “Start Race” or hit Enter to begin.</p>
+          <span class="race-shortcuts-hint"><kbd>Enter</kbd> Start · <kbd>Tab</kbd> New Track · <kbd>Backspace</kbd> Clear Barrier</span>
+        </div>
+
+        <div id="race-text" class="race-text-box" aria-label="Race text prompt"></div>
+
+        <div class="race-input-row">
+          <input
+            id="race-in"
+            class="race-input"
+            aria-label="Type here to race"
+            placeholder="Type here to accelerate your bike..."
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+          />
+        </div>
+      </div>
+
+      <!-- Rider Lineup Strip -->
+      <div class="race-lineup">
+        <div class="rider-pill"><span class="rider-swatch" style="background:#e2336b"></span><strong>You</strong><span class="rider-tag">Player</span></div>
+        <div class="rider-pill"><span class="rider-swatch" style="background:#1e88e5"></span><strong>Ali</strong><span class="rider-tag">Bot</span></div>
+        <div class="rider-pill"><span class="rider-swatch" style="background:#f59e0b"></span><strong>Sara</strong><span class="rider-tag">Bot</span></div>
+        <div class="rider-pill"><span class="rider-swatch" style="background:#22a55a"></span><strong>Hamza</strong><span class="rider-tag">Bot</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
        PAGE: ABOUT
   ══════════════════════════════ -->
   <div class="page" id="page-about">
@@ -930,6 +1088,7 @@
             <span class="footer-nav-heading">Pages</span>
             <a href="/" data-page="home">Home</a>
             <a href="/#test" data-page="test">Typing Test</a>
+            <a href="/#race" data-page="race">Bike Typing Race</a>
             <a href="/#about" data-page="about">About</a>
             <a href="/#privacy" data-page="privacy">Privacy Policy</a>
           </div>
@@ -966,5 +1125,6 @@
   </footer>
 
   <script src="script.js" defer></script>
+  <script src="race.js" defer></script>
 </body>
 </html>

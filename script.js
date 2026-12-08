@@ -1,4 +1,4 @@
-﻿/* ============================================
+/* ============================================
    TypeRacer Pro – Main Script
    ============================================ */
 
@@ -27,17 +27,20 @@ $themeToggle.addEventListener('click', () => {
 // ══════════════════════════════════════════
 // NAVIGATION / PAGE ROUTING
 // ══════════════════════════════════════════
-const pages = ['home', 'test', 'about', 'privacy'];
+const pages = ['home', 'test', 'race', 'about', 'privacy'];
 
-function navigateTo(pageName) {
+function navigateTo(pageName, updateHash = true) {
   if (!pages.includes(pageName)) return;
+  const targetPage = document.getElementById('page-' + pageName);
+  if (!targetPage) return;
 
   // Hide all pages
   pages.forEach(p => {
-    document.getElementById('page-' + p).classList.remove('active');
+    const el = document.getElementById('page-' + p);
+    if (el) el.classList.remove('active');
   });
   // Show target page
-  document.getElementById('page-' + pageName).classList.add('active');
+  targetPage.classList.add('active');
 
   // Update nav link states – desktop
   document.querySelectorAll('.nav-link').forEach(link => {
@@ -47,6 +50,14 @@ function navigateTo(pageName) {
   document.querySelectorAll('.mobile-link').forEach(link => {
     link.classList.toggle('active', link.dataset.page === pageName);
   });
+
+  if (updateHash && window.history && window.history.replaceState) {
+    const nextHash = pageName === 'home' ? window.location.pathname : '#' + pageName;
+    try { window.history.replaceState(null, '', nextHash); } catch (_) {}
+  }
+
+  // Notify modules (e.g., Bike Race) of active page
+  window.dispatchEvent(new CustomEvent('typeracer:pagechange', { detail: { page: pageName } }));
 
   // If switching to test page, focus the input
   if (pageName === 'test') {
@@ -62,33 +73,31 @@ function navigateTo(pageName) {
   closeMobileMenu();
 }
 
-// Attach nav link clicks – desktop
-document.querySelectorAll('.nav-link').forEach(link => {
-  link.addEventListener('click', () => navigateTo(link.dataset.page));
-});
-// Attach nav link clicks – mobile
-document.querySelectorAll('.mobile-link').forEach(link => {
-  link.addEventListener('click', () => navigateTo(link.dataset.page));
-});
+function bindSpaLink(link) {
+  if (!link || !link.dataset.page) return;
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    navigateTo(link.dataset.page);
+  });
+}
+
+// Attach nav link clicks – desktop & mobile
+document.querySelectorAll('.nav-link[data-page]').forEach(bindSpaLink);
+document.querySelectorAll('.mobile-link[data-page]').forEach(bindSpaLink);
 // Logo
-document.querySelector('.nav-logo').addEventListener('click', () => navigateTo('home'));
-// Footer links (old class — kept for safety)
-document.querySelectorAll('.footer-links a').forEach(link => {
-  link.addEventListener('click', () => navigateTo(link.dataset.page));
+bindSpaLink(document.querySelector('.nav-logo'));
+// Footer links
+document.querySelectorAll('.footer-links a[data-page]').forEach(bindSpaLink);
+document.querySelectorAll('.footer-nav-col a[data-page]').forEach(bindSpaLink);
+document.querySelectorAll('.footer-bottom-links a[data-page]').forEach(bindSpaLink);
+// Buttons with data-page attribute (hero CTAs, spotlight CTA, about CTA, etc.)
+document.querySelectorAll('button[data-page]').forEach(el => {
+  el.addEventListener('click', () => navigateTo(el.dataset.page));
 });
-// Footer nav columns (new footer structure)
-document.querySelectorAll('.footer-nav-col a[data-page]').forEach(link => {
-  link.addEventListener('click', () => navigateTo(link.dataset.page));
-});
-// Footer bottom links
-document.querySelectorAll('.footer-bottom-links a[data-page]').forEach(link => {
-  link.addEventListener('click', () => navigateTo(link.dataset.page));
-});
-// Buttons with data-page attribute (hero CTAs, about CTA, etc.)
-document.querySelectorAll('[data-page]').forEach(el => {
-  if (el.tagName === 'BUTTON') {
-    el.addEventListener('click', () => navigateTo(el.dataset.page));
-  }
+
+window.addEventListener('hashchange', () => {
+  const hashPage = window.location.hash.replace('#', '');
+  if (pages.includes(hashPage)) navigateTo(hashPage, false);
 });
 
 // ══════════════════════════════════════════
@@ -948,3 +957,7 @@ document.querySelectorAll('.faq-q').forEach(btn => {
 // ══════════════════════════════════════════
 renderHistory();
 init(true);
+const initialHashPage = window.location.hash.replace('#', '');
+if (pages.includes(initialHashPage) && initialHashPage !== 'home') {
+  navigateTo(initialHashPage, false);
+}
