@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bike Typing Race Online – Race AI Riders &amp; Improve WPM | TypeRacer Pro</title>
+  <meta name="description" content="Play the free 3D Bike Typing Race online. Type accurately to speed up your superbike, beat 3 AI riders, avoid roadblocks and improve your WPM." />
+  <meta name="author" content="TypeRacer Pro" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <link rel="canonical" href="https://typeracer-pro-web.vercel.app/bike-race/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://typeracer-pro-web.vercel.app/bike-race/" />
+  <meta property="og:title" content="Bike Typing Race Online – TypeRacer Pro" />
+  <meta property="og:description" content="Race 3 AI riders in a free 3D typing race and improve WPM with every keystroke." />
+  <meta property="og:site_name" content="TypeRacer Pro" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Bike Typing Race Online – TypeRacer Pro" />
+  <meta name="twitter:description" content="Type fast, clear roadblocks and reach the finish line first." />
+  <meta name="theme-color" content="#7c6af5" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏍️</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="../race.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Bike Typing Race",
+    "description": "A free 3D bike typing race where players compete against AI riders by typing accurately.",
+    "genre": ["Typing game", "Educational game", "Arcade"],
+    "gamePlatform": "Web browser",
+    "applicationCategory": "Game",
+    "operatingSystem": "Any",
+    "isAccessibleForFree": true,
+    "url": "https://typeracer-pro-web.vercel.app/bike-race/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "TypeRacer Pro",
+      "url": "https://typeracer-pro-web.vercel.app/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://typeracer-pro-web.vercel.app/"},
+      {"@type": "ListItem", "position": 2, "name": "Bike Typing Race", "item": "https://typeracer-pro-web.vercel.app/bike-race/"}
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do you play the Bike Typing Race?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Choose a difficulty, start the race, and type the highlighted text. Each correct character moves your superbike forward. A wrong key creates a roadblock that you clear with Backspace."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is the Bike Typing Race free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The Bike Typing Race is completely free and requires no account or sign-up."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the bike race improve typing speed?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The race provides timed, goal-based typing practice with live WPM and accuracy feedback. Regular practice can help build speed and accuracy."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="bg-blob blob1"></div>
+  <div class="bg-blob blob2"></div>
+  <div class="bg-blob blob3"></div>
+
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo" aria-label="TypeRacer Pro Home">
+        <span class="logo-icon">⌨️</span>
+        <span class="logo-text">TypeRacer<span class="logo-accent">Pro</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a class="nav-link" href="/">Home</a></li>
+        <li><a class="nav-link" href="/#test">Test</a></li>
+        <li><a class="nav-link active nav-link-race" href="/bike-race/">🏍️ Bike Race</a></li>
+        <li><a class="nav-link" href="/blog/">Blog</a></li>
+        <li><a class="nav-link" href="/#about">About</a></li>
+      </ul>
+      <div class="nav-controls"><button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme"><span class="theme-icon" id="theme-icon">🌙</span></button></div>
+    </div>
+  </nav>
+
+  <main style="padding-top: var(--nav-h);">
+    <nav class="lp-breadcrumb" aria-label="Breadcrumb">
+      <div class="lp-breadcrumb-inner">
+        <ol><li><a href="/">Home</a></li><li aria-hidden="true">›</li><li aria-current="page">Bike Typing Race</li></ol>
+      </div>
+    </nav>
+
+    <section class="lp-hero">
+      <div class="hero-inner" style="grid-template-columns: 1fr; max-width: 760px; text-align: center;">
+        <div>
+          <div class="hero-badge">🏁 Recommended Typing Game</div>
+          <h1 class="hero-title">Bike <span class="gradient-text">Typing Race</span></h1>
+          <p class="hero-subtitle" style="max-width: 760px;">
+            Race against Ali, Sara and Hamza in a free 3D typing challenge. Type each highlighted letter to accelerate, recover quickly from barriers and reach the finish line first.
+          </p>
+          <div class="hero-actions" style="justify-content: center;">
+            <a href="/#race" class="btn btn-vip btn-lg">🏍️ Start Bike Race →</a>
+            <a href="/#test" class="btn btn-outline btn-lg">Take Typing Test</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features-section">
+      <h2 class="section-title">Why play the Bike Typing Race?</h2>
+      <p class="section-subtitle">A fun, competitive way to practice accuracy and typing speed.</p>
+      <div class="features-grid">
+        <article class="feature-card"><div class="feature-icon">🏍️</div><h3>3D Bike Racing</h3><p>Every correct keystroke pushes your superbike closer to the finish line.</p></article>
+        <article class="feature-card"><div class="feature-icon">🤖</div><h3>Three AI Riders</h3><p>Race Ali, Sara and Hamza across Easy, Medium, Hard and Pro difficulty levels.</p></article>
+        <article class="feature-card"><div class="feature-icon">🚧</div><h3>Roadblock Challenge</h3><p>Typing the wrong key adds a barrier. Press Backspace to recover and keep racing.</p></article>
+        <article class="feature-card"><div class="feature-icon">📊</div><h3>Live WPM &amp; Accuracy</h3><p>Monitor speed, accuracy, position and personal bests while you race.</p></article>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <h2>Ready to race?</h2>
+      <p>Choose a difficulty and beat the AI riders in this free online typing race.</p>
+      <a href="/#race" class="btn btn-vip btn-lg">🏁 Enter the Race Arena →</a>
+    </section>
+
+    <section class="features-section seo-guide-section">
+      <h2 class="section-title">Improve typing skills through racing</h2>
+      <div class="seo-guide-grid">
+        <article class="feature-card seo-card">
+          <h3>Build accurate typing habits</h3>
+          <p>Focus on the highlighted character and use the correct finger position. Clean typing keeps your bike moving without roadblocks.</p>
+        </article>
+        <article class="feature-card seo-card">
+          <h3>Practice at the right speed</h3>
+          <p>Begin with Easy mode, then raise the bot difficulty as your accuracy and confidence improve.</p>
+        </article>
+        <article class="feature-card seo-card seo-card-cta">
+          <h3>Continue with the full typing test</h3>
+          <p>Use the standard timed typing test to compare WPM and accuracy across 30, 60 and 120 second sessions.</p>
+          <div class="seo-cta-action"><a href="/#test" class="btn btn-primary btn-lg">Start the Typing Test →</a></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand"><div class="footer-logo"><span>⌨️</span><span>TypeRacer<span class="logo-accent">Pro</span></span></div><p class="footer-tagline">Free online typing practice and bike racing.</p></div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <div class="footer-nav-col"><span class="footer-nav-heading">Pages</span><a href="/">Home</a><a href="/#test">Typing Test</a><a href="/bike-race/">Bike Typing Race</a><a href="/blog/">Blog</a></div>
+          <div class="footer-nav-col"><span class="footer-nav-heading">Resources</span><a href="/typing-speed-test/">Typing Speed Test</a><a href="/wpm-test/">WPM Test</a><a href="/typing-practice/">Typing Practice</a><a href="/typing-speed-calculator/">WPM Calculator</a></div>
+        </nav>
+      </div>
+      <div class="footer-bottom"><p class="footer-copy">© 2026 TypeRacerPro · Free &amp; Open Source · No tracking</p></div>
+    </div>
+  </footer>
+
+  <script>
+    const savedTheme = localStorage.getItem('typeracer_theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    const icon = document.getElementById('theme-icon');
+    if (icon) icon.textContent = savedTheme === 'dark' ? '🌙' : '☀️';
+    document.getElementById('theme-toggle')?.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('typeracer_theme', next);
+      if (icon) icon.textContent = next === 'dark' ? '🌙' : '☀️';
+    });
+  </script>
+</body>
+</html>
