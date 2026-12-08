@@ -223,78 +223,232 @@
     g.restore();
   }
 
-  function bike(x, z, color, name, stop, isPlayer) {
+  function shadeColor(hex, amt) {
+    const num = parseInt(hex.slice(1), 16);
+    const r = Math.max(0, Math.min(255, ((num >> 16) & 255) + amt));
+    const gr = Math.max(0, Math.min(255, ((num >> 8) & 255) + amt));
+    const bl = Math.max(0, Math.min(255, (num & 255) + amt));
+    return `rgb(${r},${gr},${bl})`;
+  }
+
+  function bike(x, z, color, name, stop, isPlayer, speedFactor = 0) {
     const p = pr(x, z);
     const k = p.k;
+    if (k <= 0 || z < 2.2) return;
+
+    const darkCol = shadeColor(color, -55);
+    const lightCol = shadeColor(color, 50);
+    const nowMs = Date.now();
+    const lean = state === 'race' && !stop ? Math.sin(nowMs * 0.004 + x * 3) * 0.035 * Math.min(1, speedFactor) : 0;
+    const bounce = state === 'race' && !stop ? Math.sin(nowMs * 0.025 + x * 5) * 1.1 * Math.min(1, speedFactor) : 0;
+
     g.save();
-    g.translate(p.x, p.y);
+    g.translate(p.x, p.y + bounce * k);
     g.scale(k, k);
+    g.rotate(lean);
 
-    // Ground shadow
-    g.fillStyle = '#0007';
-    g.beginPath();
-    g.ellipse(0, 0, 36, 9, 0, 0, Math.PI * 2);
-    g.fill();
-
-    // Nitro exhaust flame for player when riding fast
-    if (isPlayer && state === 'race' && !stop && (liveWpm >= 25 || nitroBurst > 0)) {
-      const flameLen = 14 + Math.min(24, liveWpm * 0.35) + nitroBurst * 16 + Math.random() * 8;
-      poly('#38bdf8', [-12, -16], [12, -16], [0, flameLen]);
-      poly('#f472b6', [-6, -16], [6, -16], [0, flameLen * 0.65]);
-    }
-
-    // Rear tire + rim glow
-    rect(-10, -40, 20, 40, '#0f172a');
-    rect(-4, -36, 8, 32, '#334155');
-    rect(-2, -30, 4, 20, color);
-
-    // Exhaust pipes
-    poly('#334155', [-26, -28], [-14, -28], [-18, -8], [-28, -8]);
-    poly('#334155', [26, -28], [14, -28], [18, -8], [28, -8]);
-
-    // Frame & fairing
-    poly('#1e293b', [-28, -30], [-12, -62], [12, -62], [28, -30], [14, -28], [0, -48], [-14, -28]);
-    poly(color, [-22, -38], [22, -38], [14, -56], [-14, -56]);
-
-    // Tail / brake light (glows bright when stopped)
-    if (stop) {
-      g.fillStyle = 'rgba(239,68,68,0.45)';
+    // Forward headlight cone cast onto road
+    if (!stop && (state === 'race' || isPlayer)) {
+      const beam = g.createLinearGradient(0, -18, 0, -125);
+      beam.addColorStop(0, 'rgba(254, 249, 195, 0.32)');
+      beam.addColorStop(1, 'rgba(254, 249, 195, 0)');
+      g.fillStyle = beam;
       g.beginPath();
-      g.arc(0, -34, 18, 0, Math.PI * 2);
+      g.moveTo(-10, -24);
+      g.lineTo(10, -24);
+      g.lineTo(36, -120);
+      g.lineTo(-36, -120);
+      g.closePath();
       g.fill();
     }
-    rect(-8, -37, 16, 6, stop ? '#ff1e1e' : '#ef4444');
 
-    // Rider torso & arms
-    poly(color, [-16, -56], [16, -56], [25, -100], [-25, -100]);
-    g.strokeStyle = color;
-    g.lineWidth = 10;
-    g.lineCap = 'round';
+    // Ground contact shadow
+    g.fillStyle = 'rgba(0, 0, 0, 0.55)';
     g.beginPath();
-    g.moveTo(-23, -94);
-    g.lineTo(-34, -70);
-    g.moveTo(23, -94);
-    g.lineTo(34, -70);
+    g.ellipse(0, 2, 34, 9, 0, 0, Math.PI * 2);
+    g.fill();
+
+    // Twin titanium exhaust pipes + heat shimmer / nitro flame
+    const drawExhaust = (side) => {
+      g.save();
+      g.scale(side, 1);
+      const pipeGrad = g.createLinearGradient(14, -32, 30, -10);
+      pipeGrad.addColorStop(0, '#475569');
+      pipeGrad.addColorStop(0.5, '#cbd5e1');
+      pipeGrad.addColorStop(1, '#334155');
+      g.fillStyle = pipeGrad;
+      g.beginPath();
+      g.moveTo(14, -30);
+      g.lineTo(27, -27);
+      g.lineTo(30, -13);
+      g.lineTo(18, -14);
+      g.closePath();
+      g.fill();
+      // Titanium tip & dark bore
+      g.fillStyle = '#38bdf8';
+      g.beginPath();
+      g.ellipse(24, -14, 5, 3.2, 0.2, 0, Math.PI * 2);
+      g.fill();
+      dot(24, -14, 2.6, '#090d16');
+
+      if (isPlayer && state === 'race' && !stop && (liveWpm >= 22 || nitroBurst > 0)) {
+        const fl = 10 + Math.min(18, liveWpm * 0.26) + nitroBurst * 12 + Math.random() * 6;
+        poly('#38bdf8', [20, -13], [28, -13], [25, -13 + fl]);
+        poly('#f472b6', [22, -13], [26, -13], [24, -13 + fl * 0.65]);
+      }
+      g.restore();
+    };
+    drawExhaust(-1);
+    drawExhaust(1);
+
+    // Wide sportbike rear tire with rubber shading & alloy rim
+    const tireGrad = g.createLinearGradient(-13, 0, 13, 0);
+    tireGrad.addColorStop(0, '#090d16');
+    tireGrad.addColorStop(0.3, '#1f2937');
+    tireGrad.addColorStop(0.5, '#374151');
+    tireGrad.addColorStop(0.7, '#1f2937');
+    tireGrad.addColorStop(1, '#090d16');
+    g.fillStyle = tireGrad;
+    g.beginPath();
+    g.roundRect(-13, -44, 26, 44, 10);
+    g.fill();
+
+    // Tire tread grooves (flicker with speed)
+    g.strokeStyle = 'rgba(15, 23, 42, 0.85)';
+    g.lineWidth = 2;
+    const treadShift = state === 'race' && !stop ? ((nowMs * 0.08) % 10) : 0;
+    for (let ty = -38 + treadShift; ty < -4; ty += 10) {
+      g.beginPath();
+      g.moveTo(-8, ty);
+      g.lineTo(-2, ty + 3);
+      g.moveTo(8, ty);
+      g.lineTo(2, ty + 3);
+      g.stroke();
+    }
+
+    // Rear swingarm, brake disc & chain sprocket
+    rect(-16, -34, 4, 16, '#64748b');
+    rect(12, -34, 4, 16, '#64748b');
+    rect(-15, -27, 3, 8, '#cbd5e1'); // disc glint
+    rect(12, -27, 3, 8, '#94a3b8');  // sprocket
+
+    // Carbon rear mudguard / hugger & plate bracket
+    poly('#111827', [-12, -46], [12, -46], [10, -34], [-10, -34]);
+    rect(-5, -36, 10, 7, '#e2e8f0');
+
+    // Fairing lower belly pan & wide mid-body
+    poly('#0f172a', [-27, -34], [-14, -60], [14, -60], [27, -34], [15, -30], [0, -44], [-15, -30]);
+
+    // Sculpted rear tail cowl with metallic paint gradient
+    const cowlGrad = g.createLinearGradient(-22, -62, 22, -40);
+    cowlGrad.addColorStop(0, darkCol);
+    cowlGrad.addColorStop(0.5, lightCol);
+    cowlGrad.addColorStop(1, darkCol);
+    poly(cowlGrad, [-24, -40], [24, -40], [16, -60], [-16, -60]);
+    // Specular tail highlight
+    poly('rgba(255,255,255,0.22)', [-12, -57], [12, -57], [15, -47], [-15, -47]);
+
+    // Twin sleek LED boomerang taillights + brake bloom
+    if (stop) {
+      const bloom = g.createRadialGradient(0, -43, 2, 0, -43, 24);
+      bloom.addColorStop(0, 'rgba(255, 45, 45, 0.85)');
+      bloom.addColorStop(1, 'rgba(255, 45, 45, 0)');
+      g.fillStyle = bloom;
+      g.beginPath();
+      g.arc(0, -43, 24, 0, Math.PI * 2);
+      g.fill();
+    }
+    poly(stop ? '#ff2424' : '#ef4444', [-15, -45], [-4, -41], [-5, -38], [-16, -41]);
+    poly(stop ? '#ff2424' : '#ef4444', [15, -45], [4, -41], [5, -38], [16, -41]);
+
+    // Front fairing shoulders + wing mirrors + clip-on handlebars
+    poly(darkCol, [-28, -72], [-16, -72], [-18, -58], [-25, -58]);
+    poly(darkCol, [28, -72], [16, -72], [18, -58], [25, -58]);
+    // Mirrors
+    g.strokeStyle = '#1e293b';
+    g.lineWidth = 2.5;
+    g.beginPath();
+    g.moveTo(-25, -72);
+    g.lineTo(-35, -83);
+    g.moveTo(25, -72);
+    g.lineTo(35, -83);
     g.stroke();
+    poly('#0f172a', [-44, -87], [-31, -86], [-33, -79], [-43, -81]);
+    poly('#0f172a', [44, -87], [31, -86], [33, -79], [43, -81]);
+    // Handlebars & levers
+    rect(-40, -73, 14, 5, '#1e293b');
+    rect(26, -73, 14, 5, '#1e293b');
+    rect(-42, -71, 6, 2, '#cbd5e1');
+    rect(36, -71, 6, 2, '#cbd5e1');
 
-    // Grips
-    rect(-40, -74, 14, 7, '#0f172a');
-    rect(26, -74, 14, 7, '#0f172a');
+    // Rider boots & armored racing legs hugging tank
+    poly('#090d16', [-22, -32], [-14, -32], [-16, -45], [-23, -45]);
+    poly('#090d16', [22, -32], [14, -32], [16, -45], [23, -45]);
+    poly('#1e293b', [-25, -45], [-13, -45], [-16, -64], [-27, -58]);
+    poly('#1e293b', [25, -45], [13, -45], [16, -64], [27, -58]);
+    // Knee sliders
+    dot(-25, -53, 4.2, color);
+    dot(25, -53, 4.2, color);
 
-    // Helmet & visor highlight
-    dot(0, -113, 17, color);
-    rect(-15, -115, 30, 5, '#ffffffcc');
+    // Rider armored racing jacket + spine aero hump
+    const suitGrad = g.createLinearGradient(-24, -100, 24, -56);
+    suitGrad.addColorStop(0, darkCol);
+    suitGrad.addColorStop(0.5, color);
+    suitGrad.addColorStop(1, darkCol);
+    poly(suitGrad, [-17, -56], [17, -56], [26, -96], [12, -102], [-12, -102], [-26, -96]);
+    // Leather spine hump & shoulder armor
+    poly('#0f172a', [-8, -98], [8, -98], [5, -66], [-5, -66]);
+    poly('rgba(255,255,255,0.22)', [-4, -95], [4, -95], [3, -70], [-3, -70]);
+    dot(-22, -93, 6.5, '#1e293b');
+    dot(22, -93, 6.5, '#1e293b');
+
+    // Rider articulated arms gripping clip-ons
+    g.strokeStyle = '#1e293b';
+    g.lineWidth = 9;
+    g.lineCap = 'round';
+    g.lineJoin = 'round';
+    g.beginPath();
+    g.moveTo(-22, -92);
+    g.lineTo(-30, -80);
+    g.lineTo(-33, -71);
+    g.moveTo(22, -92);
+    g.lineTo(30, -80);
+    g.lineTo(33, -71);
+    g.stroke();
+    // Racing gloves
+    dot(-33, -71, 4.8, color);
+    dot(33, -71, 4.8, color);
+
+    // Full-face aerodynamic MotoGP helmet + tinted visor + rear spoiler
+    const helmGrad = g.createRadialGradient(-4, -118, 3, 0, -113, 18);
+    helmGrad.addColorStop(0, lightCol);
+    helmGrad.addColorStop(0.6, color);
+    helmGrad.addColorStop(1, darkCol);
+    g.fillStyle = helmGrad;
+    g.beginPath();
+    g.ellipse(0, -114, 16, 17, 0, 0, Math.PI * 2);
+    g.fill();
+    // Helmet aero rear fin & dark iridium visor edge
+    poly('#0f172a', [-9, -106], [9, -106], [6, -100], [-6, -100]);
+    poly('#1e293b', [-15, -117], [15, -117], [13, -111], [-13, -111]);
+    rect(-10, -116, 20, 2.5, 'rgba(56, 189, 248, 0.7)');
+    // Glossy helmet highlight
+    g.fillStyle = 'rgba(255,255,255,0.35)';
+    g.beginPath();
+    g.ellipse(-5, -122, 6, 3, -0.35, 0, Math.PI * 2);
+    g.fill();
+
     g.restore();
 
     // Rider floating pill label
-    const labelY = p.y - 144 * k;
+    const labelY = p.y - 148 * k;
     g.font = 'bold 12px Inter, system-ui, sans-serif';
     const tw = g.measureText(name).width + 16;
-    g.fillStyle = isPlayer ? 'rgba(226,51,107,0.88)' : 'rgba(15,23,42,0.8)';
+    g.fillStyle = isPlayer ? 'rgba(226,51,107,0.9)' : 'rgba(15,23,42,0.82)';
     g.beginPath();
     g.roundRect(p.x - tw / 2, labelY - 13, tw, 20, 10);
     g.fill();
-    g.strokeStyle = isPlayer ? '#fda4af' : 'rgba(255,255,255,0.25)';
+    g.strokeStyle = isPlayer ? '#fda4af' : 'rgba(255,255,255,0.28)';
     g.lineWidth = 1;
     g.stroke();
 
@@ -423,15 +577,19 @@
     }
 
     const me = pos * STEP + 6 - cam;
-    things.push([me, () => bike(lanes[0], me, colors[0], names[0], blocked, true)]);
+    const playerSpeedFactor = state === 'race' ? Math.min(1, liveWpm / 40) : 0;
+    things.push([me, () => bike(lanes[0], me, colors[0], names[0], blocked, true, playerSpeedFactor)]);
     if (blocked) things.push([me + 1.5, () => barrier(lanes[0], me + 1.5)]);
 
     bots.forEach((b, i) => {
-      const z = me + Math.max(-0.3, Math.min(30, (b.p * text.length - pos) * STEP * 0.35));
-      things.push([
-        z,
-        () => bike(lanes[i + 1], z, colors[i + 1], names[i + 1], b.stop > Date.now() && state === 'race', false),
-      ]);
+      const z = me + Math.min(far - 4, (b.p * text.length - pos) * STEP * 0.55);
+      if (z > 2.3) {
+        const isBotStopped = b.stop > Date.now() && state === 'race';
+        things.push([
+          z,
+          () => bike(lanes[i + 1], z, colors[i + 1], names[i + 1], isBotStopped, false, isBotStopped ? 0 : 0.7),
+        ]);
+      }
     });
 
     things.sort((a, b) => b[0] - a[0]).forEach((t) => t[1]());
@@ -597,8 +755,14 @@
     blocked = false;
     finished = [];
 
-    const base = Number($('race-level')?.value) || 12;
-    bots = [0.85, 1, 1.15].map((m) => ({ p: 0, wpm: base * m, done: false, stop: 0 }));
+    const base = Number($('race-level')?.value) || 10;
+    bots = [0.82, 1, 1.12].map((m) => ({
+      p: 0,
+      wpm: base * m,
+      done: false,
+      stop: 0,
+      launchAt: 0,
+    }));
 
     const stage = $('race-stage');
     if (stage) stage.classList.remove('is-won', 'is-blocked', 'is-racing');
@@ -665,6 +829,9 @@
 
       state = 'race';
       t0 = Date.now();
+      bots.forEach((b) => {
+        b.launchAt = t0 + 550 + Math.random() * 650;
+      });
       sfx.go();
       setStageState();
       setStatus('GO! Type fast to pull ahead!', 'is-go');
@@ -672,16 +839,20 @@
       let lastTick = t0;
       botTimer = setInterval(() => {
         const now = Date.now();
-        const dt = (now - lastTick) / 60000;
+        // Clamp dt so tab-switching never teleports bots to the finish line
+        const dt = Math.min(0.25 / 60, (now - lastTick) / 60000);
         lastTick = now;
 
         bots.forEach((b, i) => {
-          if (b.done || b.stop > now) return;
-          if (Math.random() < 0.012) {
-            b.stop = now + 500 + Math.random() * 700;
+          if (b.done || now < b.launchAt || b.stop > now) return;
+          if (Math.random() < 0.016) {
+            b.stop = now + 700 + Math.random() * 650;
             return;
           }
-          b.p = Math.min(1, b.p + (b.wpm * 5 * dt * (0.7 + Math.random() * 0.6)) / text.length);
+          // Smooth launch acceleration over first 1.5s after reaction delay
+          const ramp = Math.min(1, (now - b.launchAt) / 1500);
+          const pace = 0.4 + 0.6 * ramp;
+          b.p = Math.min(1, b.p + (b.wpm * 5 * dt * pace * (0.78 + Math.random() * 0.44)) / text.length);
           if (b.p === 1) {
             b.done = true;
             finished.push(i);
