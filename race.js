@@ -731,6 +731,34 @@
       posCard.classList.remove('pos-1', 'pos-2', 'pos-3', 'pos-4');
       posCard.classList.add('pos-' + rank);
     }
+
+    // Update rider lineup strip live badges
+    const pace0 = $('rider-pace-0');
+    if (pace0) {
+      if (state === 'race') {
+        pace0.textContent = blocked ? '🚧 Blocked' : `${wpm} WPM · ${Math.round(progressRatio * 100)}%`;
+      } else if (pos === text.length && t0 > 0) {
+        pace0.textContent = `🏁 ${wpm} WPM`;
+      } else {
+        pace0.textContent = 'Ready';
+      }
+    }
+    bots.forEach((b, i) => {
+      const el = $(`rider-pace-${i + 1}`);
+      if (!el) return;
+      if (state === 'race' || state === 'idle' && b.p > 0) {
+        if (b.done) {
+          el.textContent = `🏁 ${Math.round(b.avgWpm || b.wpm)} WPM`;
+        } else if (b.stop > Date.now() && state === 'race') {
+          el.textContent = '🚧 Blocked';
+        } else {
+          el.textContent = `${Math.round(b.liveWpm || b.wpm)} WPM · ${Math.round(b.p * 100)}%`;
+        }
+      } else {
+        el.textContent = b.role;
+      }
+    });
+
     return { wpm, acc, rank };
   }
 
@@ -755,11 +783,20 @@
     blocked = false;
     finished = [];
 
-    const base = Number($('race-level')?.value) || 10;
-    bots = [0.82, 1, 1.12].map((m) => ({
+    const base = Number($('race-level')?.value) || 29;
+    const profiles = [
+      { mult: 0.76, role: 'Cruiser' },
+      { mult: 1.00, role: 'Fast Start' },
+      { mult: 1.24, role: 'Sprinter' },
+    ];
+    bots = profiles.map((cfg) => ({
       p: 0,
-      wpm: base * m,
+      wpm: base * cfg.mult,
+      liveWpm: base * cfg.mult,
+      avgWpm: base * cfg.mult,
+      role: cfg.role,
       done: false,
+      finishSec: null,
       stop: 0,
       launchAt: 0,
     }));
@@ -829,8 +866,10 @@
 
       state = 'race';
       t0 = Date.now();
-      bots.forEach((b) => {
-        b.launchAt = t0 + 550 + Math.random() * 650;
+      bots.forEach((b, i) => {
+        // Sara launches quick, Ali & Hamza launch like real riders
+        const delay = i === 1 ? 180 + Math.random() * 180 : 280 + Math.random() * 280;
+        b.launchAt = t0 + delay;
       });
       sfx.go();
       setStageState();
@@ -845,16 +884,23 @@
 
         bots.forEach((b, i) => {
           if (b.done || now < b.launchAt || b.stop > now) return;
-          if (Math.random() < 0.016) {
-            b.stop = now + 700 + Math.random() * 650;
+          if (Math.random() < 0.0065) {
+            b.stop = now + 550 + Math.random() * 400;
             return;
           }
-          // Smooth launch acceleration over first 1.5s after reaction delay
-          const ramp = Math.min(1, (now - b.launchAt) / 1500);
-          const pace = 0.4 + 0.6 * ramp;
-          b.p = Math.min(1, b.p + (b.wpm * 5 * dt * pace * (0.78 + Math.random() * 0.44)) / text.length);
+          // Fast launch ramp (0.7s) + distinct rider pacing personality
+          const ramp = Math.min(1, (now - b.launchAt) / 700);
+          let styleBoost = 1;
+          if (i === 1) styleBoost = b.p < 0.4 ? 1.12 : 0.96; // Sara: fast starter
+          if (i === 2) styleBoost = b.p > 0.65 ? 1.16 : 0.97; // Hamza: late sprinter
+
+          const instantWpm = b.wpm * (0.55 + 0.45 * ramp) * styleBoost * (0.9 + Math.random() * 0.24);
+          b.liveWpm = instantWpm;
+          b.p = Math.min(1, b.p + (instantWpm * 5 * dt) / text.length);
           if (b.p === 1) {
             b.done = true;
+            b.finishSec = (now - t0) / 1000;
+            b.avgWpm = Math.round(text.length / 5 / Math.max(b.finishSec / 60, 1 / 60));
             finished.push(i);
           }
         });
@@ -876,7 +922,7 @@
       isNewBest ? '🔥 New Personal Best Race Speed!' : 'You smoked Ali, Sara & Hamza on the highway!',
       'So close to gold — hit Race Again for 1st place!',
       'Solid ride! Clear fewer barriers to climb to 1st.',
-      'Keep practicing — you will catch the pack next run!',
+      'Tough race! Practice cleanly and rematch the pack!',
     ];
 
     if ($('race-podium-medal')) $('race-podium-medal').textContent = medals[place - 1];
@@ -886,6 +932,56 @@
     if ($('podium-acc')) $('podium-acc').textContent = `${acc}%`;
     if ($('podium-time')) $('podium-time').textContent = `${elapsedSec.toFixed(1)}s`;
     if ($('podium-err')) $('podium-err').textContent = String(errors);
+
+    // Build full 4-rider race standings
+    const standingsEl = $('race-standings');
+    if (standingsEl) {
+      const doneBots = finished.map((botIdx) => ({
+        name: names[botIdx + 1],
+        color: colors[botIdx + 1],
+        isYou: false,
+        done: true,
+        time: bots[botIdx].finishSec || elapsedSec,
+        meta: `${Math.round(bots[botIdx].avgWpm || bots[botIdx].wpm)} WPM · ${(bots[botIdx].finishSec || elapsedSec).toFixed(1)}s`,
+      }));
+      const playerRow = {
+        name: 'You',
+        color: colors[0],
+        isYou: true,
+        done: true,
+        time: elapsedSec,
+        meta: `${wpm} WPM · ${elapsedSec.toFixed(1)}s`,
+      };
+      const pendingBots = bots
+        .map((b, idx) => ({ b, idx }))
+        .filter(({ b }) => !b.done)
+        .sort((a, z) => z.b.p - a.b.p)
+        .map(({ b, idx }) => {
+          const botWpm = Math.round((b.p * text.length) / 5 / Math.max(elapsedSec / 60, 1 / 60));
+          return {
+            name: names[idx + 1],
+            color: colors[idx + 1],
+            isYou: false,
+            done: false,
+            meta: `${botWpm} WPM · ${Math.round(b.p * 100)}%`,
+          };
+        });
+
+      const ordered = [...doneBots, playerRow, ...pendingBots];
+      const ordinals = ['1st', '2nd', '3rd', '4th'];
+      standingsEl.innerHTML = ordered
+        .map(
+          (r, idx) => `
+          <div class="standing-row${r.isYou ? ' is-you' : ''}">
+            <span class="standing-pos">${ordinals[idx]}</span>
+            <span class="standing-dot" style="background:${r.color}"></span>
+            <span>${r.name}</span>
+            <span class="standing-meta">${r.meta}</span>
+          </div>`
+        )
+        .join('');
+    }
+
     if ($('race-podium-overlay')) $('race-podium-overlay').hidden = false;
   }
 

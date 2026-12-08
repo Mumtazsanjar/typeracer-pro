@@ -716,12 +716,12 @@
 
         <div class="race-toolbar">
           <div class="race-diff-group" role="group" aria-label="Bot difficulty">
-            <button type="button" class="race-diff-btn active" data-wpm="10">Easy <small>10 WPM</small></button>
-            <button type="button" class="race-diff-btn" data-wpm="20">Medium <small>20 WPM</small></button>
-            <button type="button" class="race-diff-btn" data-wpm="32">Hard <small>32 WPM</small></button>
-            <button type="button" class="race-diff-btn" data-wpm="48">Pro <small>48 WPM</small></button>
+            <button type="button" class="race-diff-btn active" data-wpm="29">Easy <small>22–36 WPM</small></button>
+            <button type="button" class="race-diff-btn" data-wpm="44">Medium <small>35–54 WPM</small></button>
+            <button type="button" class="race-diff-btn" data-wpm="64">Hard <small>52–76 WPM</small></button>
+            <button type="button" class="race-diff-btn" data-wpm="85">Pro <small>70–100 WPM</small></button>
           </div>
-          <input type="hidden" id="race-level" value="10" />
+          <input type="hidden" id="race-level" value="29" />
 
           <div class="race-action-group">
             <button type="button" class="race-sfx-btn" id="race-sfx" aria-pressed="true" title="Toggle arcade sound effects">
@@ -779,6 +779,7 @@
               <div class="podium-stat"><strong id="podium-time">0.0s</strong><span>Time</span></div>
               <div class="podium-stat"><strong id="podium-err">0</strong><span>Barriers</span></div>
             </div>
+            <div class="race-standings" id="race-standings" aria-label="Race standings"></div>
             <div class="race-podium-actions">
               <button type="button" class="btn btn-vip" id="race-again-btn">🏁 Race Again</button>
               <button type="button" class="btn btn-outline" id="race-podium-close">View Track</button>
@@ -812,10 +813,10 @@
 
       <!-- Rider Lineup Strip -->
       <div class="race-lineup">
-        <div class="rider-pill"><span class="rider-swatch" style="background:#e2336b"></span><strong>You</strong><span class="rider-tag">Player</span></div>
-        <div class="rider-pill"><span class="rider-swatch" style="background:#1e88e5"></span><strong>Ali</strong><span class="rider-tag">Bot</span></div>
-        <div class="rider-pill"><span class="rider-swatch" style="background:#f59e0b"></span><strong>Sara</strong><span class="rider-tag">Bot</span></div>
-        <div class="rider-pill"><span class="rider-swatch" style="background:#22a55a"></span><strong>Hamza</strong><span class="rider-tag">Bot</span></div>
+        <div class="rider-pill"><span class="rider-swatch" style="background:#e2336b"></span><strong>You</strong><span class="rider-tag" id="rider-pace-0">Ready</span></div>
+        <div class="rider-pill"><span class="rider-swatch" style="background:#1e88e5"></span><strong>Ali</strong><span class="rider-tag" id="rider-pace-1">Cruiser</span></div>
+        <div class="rider-pill"><span class="rider-swatch" style="background:#f59e0b"></span><strong>Sara</strong><span class="rider-tag" id="rider-pace-2">Fast Start</span></div>
+        <div class="rider-pill"><span class="rider-swatch" style="background:#22a55a"></span><strong>Hamza</strong><span class="rider-tag" id="rider-pace-3">Sprinter</span></div>
       </div>
 
     </div>
