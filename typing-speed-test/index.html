@@ -515,6 +515,9 @@
         tightly coupled to the SPA DOM)
   ══════════════════════════════ -->
   <script>
+    function getTheme() { try { return localStorage.getItem('typeracer_theme'); } catch (_) { return null; } }
+    function saveTheme(t) { try { localStorage.setItem('typeracer_theme', t); } catch (_) {} }
+
     // ── Theme Toggle ──────────────────────────
     const $html   = document.documentElement;
     const $toggle = document.getElementById('theme-toggle');
@@ -523,9 +526,9 @@
     function setTheme(t) {
       $html.setAttribute('data-theme', t);
       $icon.textContent = t === 'dark' ? '🌙' : '☀️';
-      localStorage.setItem('typeracer_theme', t);
+      saveTheme(t);
     }
-    setTheme(localStorage.getItem('typeracer_theme') || 'dark');
+    setTheme(getTheme() || 'dark');
 
     $toggle.addEventListener('click', () => {
       setTheme($html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
