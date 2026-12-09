@@ -9,14 +9,43 @@ const $html       = document.documentElement;
 const $themeToggle = document.getElementById('theme-toggle');
 const $themeIcon   = document.getElementById('theme-icon');
 
+function safeGet(key) {
+  try { return localStorage.getItem(key); } catch (_) { return null; }
+}
+
+function safeSet(key, value) {
+  try { localStorage.setItem(key, value); } catch (_) {}
+}
+
+function safeRemove(key) {
+  try { localStorage.removeItem(key); } catch (_) {}
+}
+
+function loadHistory() {
+  const storedHistory = safeGet('typeracer_history');
+  if (storedHistory === null) return [];
+
+  try {
+    const history = JSON.parse(storedHistory);
+    if (!Array.isArray(history)) {
+      safeRemove('typeracer_history');
+      return [];
+    }
+    return history.filter(item => item !== null && typeof item === 'object' && !Array.isArray(item));
+  } catch (_) {
+    safeRemove('typeracer_history');
+    return [];
+  }
+}
+
 // Load saved theme
-const savedTheme = localStorage.getItem('typeracer_theme') || 'dark';
+const savedTheme = safeGet('typeracer_theme') || 'dark';
 setTheme(savedTheme);
 
 function setTheme(theme) {
   $html.setAttribute('data-theme', theme);
   $themeIcon.textContent = theme === 'dark' ? '🌙' : '☀️';
-  localStorage.setItem('typeracer_theme', theme);
+  safeSet('typeracer_theme', theme);
 }
 
 $themeToggle.addEventListener('click', () => {
@@ -27,12 +56,14 @@ $themeToggle.addEventListener('click', () => {
 // ══════════════════════════════════════════
 // NAVIGATION / PAGE ROUTING
 // ══════════════════════════════════════════
-const pages = ['home', 'test', 'race', 'about', 'privacy'];
+const pages = ['home', 'test', 'race'];
 
 function navigateTo(pageName, updateHash = true) {
   if (!pages.includes(pageName)) return;
   const targetPage = document.getElementById('page-' + pageName);
   if (!targetPage) return;
+  const currentPage = document.querySelector('.page.active');
+  if (!updateHash && currentPage === targetPage) return;
 
   // Hide all pages
   pages.forEach(p => {
@@ -51,9 +82,9 @@ function navigateTo(pageName, updateHash = true) {
     link.classList.toggle('active', link.dataset.page === pageName);
   });
 
-  if (updateHash && window.history && window.history.replaceState) {
+  if (updateHash && currentPage !== targetPage && window.history && window.history.pushState) {
     const nextHash = pageName === 'home' ? window.location.pathname : '#' + pageName;
-    try { window.history.replaceState(null, '', nextHash); } catch (_) {}
+    try { window.history.pushState(null, '', nextHash); } catch (_) {}
   }
 
   // Notify modules (e.g., Bike Race) of active page
@@ -90,15 +121,19 @@ bindSpaLink(document.querySelector('.nav-logo'));
 document.querySelectorAll('.footer-links a[data-page]').forEach(bindSpaLink);
 document.querySelectorAll('.footer-nav-col a[data-page]').forEach(bindSpaLink);
 document.querySelectorAll('.footer-bottom-links a[data-page]').forEach(bindSpaLink);
-// Buttons with data-page attribute (hero CTAs, spotlight CTA, about CTA, etc.)
+// Buttons with data-page attribute (hero CTAs and spotlight CTA)
 document.querySelectorAll('button[data-page]').forEach(el => {
   el.addEventListener('click', () => navigateTo(el.dataset.page));
 });
 
-window.addEventListener('hashchange', () => {
-  const hashPage = window.location.hash.replace('#', '');
-  if (pages.includes(hashPage)) navigateTo(hashPage, false);
-});
+function navigateFromLocation() {
+  const hashPage = window.location.hash.replace(/^#/, '');
+  const page = hashPage === '' ? 'home' : pages.includes(hashPage) ? hashPage : 'home';
+  navigateTo(page, false);
+}
+
+window.addEventListener('popstate', navigateFromLocation);
+window.addEventListener('hashchange', navigateFromLocation);
 
 // ══════════════════════════════════════════
 // HAMBURGER MENU
@@ -309,7 +344,7 @@ let state = {
   intervalId: null,
   streak: 0,
   difficulty: 'easy',
-  history: JSON.parse(localStorage.getItem('typeracer_history') || '[]'),
+  history: loadHistory(),
   usedTexts: { easy: [], medium: [], hard: [] },
 };
 
@@ -747,7 +782,7 @@ function saveHistory(wpm, acc) {
   };
   state.history.unshift(entry);
   if (state.history.length > 10) state.history.pop();
-  localStorage.setItem('typeracer_history', JSON.stringify(state.history));
+  safeSet('typeracer_history', JSON.stringify(state.history));
   renderHistory();
 }
 
@@ -935,7 +970,7 @@ $modalOverlay.addEventListener('click', (e) => {
 
 document.getElementById('clear-history-btn').addEventListener('click', () => {
   state.history = [];
-  localStorage.removeItem('typeracer_history');
+  safeRemove('typeracer_history');
   renderHistory();
 });
 
