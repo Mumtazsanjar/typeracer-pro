@@ -1,0 +1,26 @@
+name: Contact TypeRacer Pro
+description: Send feedback or ask a question about TypeRacer Pro
+title: "[Contact] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This form creates a public GitHub issue. Do not include private or sensitive information.
+  - type: dropdown
+    id: topic
+    attributes:
+      label: What is this about?
+      options:
+        - General question
+        - Suggestion
+        - Website problem
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: message
+    attributes:
+      label: Message
+      description: Explain your question, feedback or the steps to reproduce a problem.
+    validations:
+      required: true

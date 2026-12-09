@@ -10,6 +10,9 @@
   <meta name="author" content="TypeRacer Pro" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <link rel="canonical" href="https://typeracer-pro-web.vercel.app/wpm-test/" />
+  <meta property="og:image" content="https://typeracer-pro-web.vercel.app/screenshots/home-page.png">
+  <meta property="og:image:alt" content="TypeRacer Pro typing test homepage">
+  <meta name="twitter:image" content="https://typeracer-pro-web.vercel.app/screenshots/home-page.png">
 
   <!-- ═══ OPEN GRAPH ═══ -->
   <meta property="og:type"        content="website" />
@@ -27,7 +30,7 @@
 
   <!-- ═══ THEME & APP META ═══ -->
   <meta name="theme-color" content="#7c6af5" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⌨️</text></svg>" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
   <!-- ═══ SCHEMA.ORG – BreadcrumbList ═══ -->
   <script type="application/ld+json">
@@ -102,7 +105,7 @@
         "name": "Is this WPM test free?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. TypeRacer Pro is completely free to use with no account or sign-up required. Your results are stored only in your browser and never sent to any server."
+          "text": "Yes. TypeRacer Pro is completely free to use with no account or sign-up required. Your results are stored in browser localStorage and are not sent to the TypeRacer Pro application server."
         }
       }
     ]
@@ -139,8 +142,8 @@
         <li><a class="nav-link" href="/#test">Test</a></li>
         <li><a class="nav-link" href="/bike-race/">🏍️ Bike Race</a></li>
         <li><a class="nav-link" href="/blog/">Blog</a></li>
-        <li><a class="nav-link" href="/#about">About</a></li>
-        <li><a class="nav-link" href="/#privacy">Privacy</a></li>
+        <li><a class="nav-link" href="/about/">About</a></li>
+        <li><a class="nav-link" href="/privacy/">Privacy</a></li>
       </ul>
 
       <div class="nav-controls">
@@ -158,8 +161,8 @@
       <a class="mobile-link" href="/#test">Test</a>
       <a class="mobile-link" href="/bike-race/">🏍️ Bike Race</a>
       <a class="mobile-link" href="/blog/">Blog</a>
-      <a class="mobile-link" href="/#about">About</a>
-      <a class="mobile-link" href="/#privacy">Privacy</a>
+      <a class="mobile-link" href="/about/">About</a>
+      <a class="mobile-link" href="/privacy/">Privacy</a>
     </div>
   </nav>
 
@@ -401,7 +404,7 @@
               <span class="faq-arrow">▾</span>
             </button>
             <div class="faq-a" hidden>
-              <p>Yes — <strong>completely free</strong>, no account needed, no ads. Your results are stored only in your browser's localStorage. Nothing is ever sent to a server.</p>
+              <p>Yes — <strong>completely free</strong>, no account needed, no ads. Your results are stored only in your browser's localStorage. Typing history is not sent to the TypeRacer Pro application server.</p>
             </div>
           </div>
 
@@ -422,7 +425,7 @@
         <div class="feature-card">
           <div class="feature-icon">🏆</div>
           <h3><a href="https://typeracer-pro-web.vercel.app/#test" style="color:inherit;text-decoration:none;">Take the Test</a></h3>
-          <p>Jump straight into a timed typing test. Choose 30s, 60s, or 120s and see your WPM and accuracy in real time. <a href="https://typeracer-pro-web.vercel.app/#test" style="color:var(--accent2);text-decoration:none;">Start now →</a></p>
+          <p>Jump straight into a timed typing test. Choose 30s, 60s, 120s, 5m, or 10m and see your WPM and accuracy in real time. <a href="https://typeracer-pro-web.vercel.app/#test" style="color:var(--accent2);text-decoration:none;">Start now →</a></p>
         </div>
         <div class="feature-card">
           <div class="feature-icon">ℹ️</div>
@@ -462,8 +465,8 @@
             <a href="/">Home</a>
             <a href="/#test">Typing Test</a>
             <a href="/bike-race/">Bike Typing Race</a>
-            <a href="/#about">About</a>
-            <a href="/#privacy">Privacy Policy</a>
+            <a href="/about/">About</a>
+            <a href="/privacy/">Privacy Policy</a>
           </div>
           <div class="footer-nav-col">
             <span class="footer-nav-heading">Resources</span>
@@ -479,9 +482,9 @@
         </nav>
       </div>
       <div class="footer-bottom">
-        <p class="footer-copy">© 2026 TypeRacerPro · Free &amp; Open Source · No data collected</p>
+        <p class="footer-copy">&copy; 2026 TypeRacer Pro &mdash; Free typing practice</p>
         <div class="footer-bottom-links">
-          <a href="/#privacy">Privacy</a>
+          <a href="/privacy/">Privacy</a>
         </div>
       </div>
     </div>

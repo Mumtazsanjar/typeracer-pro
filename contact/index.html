@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact TypeRacer Pro</title>
+  <meta name="description" content="Contact TypeRacer Pro through the project's public GitHub contact form.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://typeracer-pro-web.vercel.app/contact/">
+  <meta name="twitter:title" content="Contact TypeRacer Pro">
+  <meta name="twitter:description" content="Contact TypeRacer Pro through the project's public GitHub contact form.">
+  <meta name="twitter:url" content="https://typeracer-pro-web.vercel.app/contact/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://typeracer-pro-web.vercel.app/contact/">
+  <meta property="og:title" content="Contact TypeRacer Pro">
+  <meta property="og:description" content="Send feedback or report a problem using the project's contact form.">
+  <meta property="og:image" content="https://typeracer-pro-web.vercel.app/screenshots/home-page.png">
+  <meta property="og:image:alt" content="TypeRacer Pro typing test homepage">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://typeracer-pro-web.vercel.app/screenshots/home-page.png">
+  <meta name="theme-color" content="#7c6af5">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+</head>
+<body>
+  <div class="bg-blob blob1"></div><div class="bg-blob blob2"></div><div class="bg-blob blob3"></div>
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo" aria-label="TypeRacer Pro Home"><span class="logo-icon">⌨️</span><span class="logo-text">TypeRacer<span class="logo-accent">Pro</span></span></a>
+      <ul class="nav-links">
+        <li><a class="nav-link" href="/">Home</a></li><li><a class="nav-link" href="/#test">Test</a></li>
+        <li><a class="nav-link" href="/bike-race/">🏍️ Bike Race</a></li><li><a class="nav-link" href="/blog/">Blog</a></li>
+        <li><a class="nav-link" href="/about/">About</a></li><li><a class="nav-link" href="/privacy/">Privacy</a></li>
+      </ul>
+      <div class="nav-controls"><button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme"><span id="theme-icon">🌙</span></button><button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button></div>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <a class="mobile-link" href="/">Home</a><a class="mobile-link" href="/#test">Test</a><a class="mobile-link" href="/bike-race/">🏍️ Bike Race</a>
+      <a class="mobile-link" href="/blog/">Blog</a><a class="mobile-link" href="/about/">About</a><a class="mobile-link" href="/privacy/">Privacy</a><a class="mobile-link active" href="/contact/">Contact</a>
+    </div>
+  </nav>
+  <main class="content-page content-page-narrow" style="padding-top:calc(var(--nav-h) + 2rem)">
+    <header class="page-hero"><h1>Contact <span class="gradient-text">TypeRacer Pro</span></h1><p>Share feedback, ask a question or report a problem.</p></header>
+    <article class="content-card">
+      <h2>Use the project contact form</h2>
+      <p>Open the TypeRacer Pro GitHub contact form to send a message or report an issue. GitHub requires an account, and submissions are public—please do not include passwords, private contact details or other sensitive information.</p>
+      <p><a class="btn btn-primary btn-lg" href="https://github.com/Mumtazsanjar/typeracer-pro/issues/new?template=contact.yml" target="_blank" rel="noopener noreferrer">Open the public contact form →</a></p>
+      <p>If a private email contact channel becomes available, it will be listed here. For information about data handling, see the <a href="/privacy/" style="color:var(--accent2)">Privacy Policy</a>.</p>
+    </article>
+  </main>
+  <footer class="footer" role="contentinfo"><div class="footer-inner"><div class="footer-top"><div class="footer-brand"><div class="footer-logo"><span>⌨️</span><span>TypeRacer<span class="logo-accent">Pro</span></span></div><p class="footer-tagline">Free online typing practice and bike racing.</p></div><nav class="footer-nav" aria-label="Footer navigation"><div class="footer-nav-col"><span class="footer-nav-heading">Pages</span><a href="/">Home</a><a href="/blog/">Blog</a><a href="/about/">About</a></div><div class="footer-nav-col"><span class="footer-nav-heading">Information</span><a href="/privacy/">Privacy Policy</a><a href="/contact/">Contact</a></div></nav></div><div class="footer-bottom"><p class="footer-copy">© 2026 TypeRacer Pro</p></div></div></footer>
+  <script>
+    const root = document.documentElement;
+    const themeIcon = document.getElementById('theme-icon');
+    const theme = localStorage.getItem('typeracer_theme') || 'dark';
+    root.setAttribute('data-theme', theme);
+    themeIcon.textContent = theme === 'dark' ? '🌙' : '☀️';
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('typeracer_theme', next);
+      themeIcon.textContent = next === 'dark' ? '🌙' : '☀️';
+    });
+    const hamburger = document.getElementById('hamburger');
+    const menu = document.getElementById('mobile-menu');
+    hamburger.addEventListener('click', () => {
+      const isOpen = menu.classList.toggle('open');
+      hamburger.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', String(isOpen));
+    });
+    document.addEventListener('click', event => {
+      if (!hamburger.contains(event.target) && !menu.contains(event.target)) {
+        menu.classList.remove('open');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      }
+    });
+  </script>
+</body>
+</html>

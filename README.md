@@ -36,7 +36,7 @@
 
 ## ✨ Features
 
-- ⏱️ **Three time modes** — 30s, 60s, and 120s
+- ⏱️ **Five time modes** — 30s, 60s, 120s, 5m, and 10m
 - 📊 **Live statistics** — WPM, accuracy, timer, and streak
 - 🎯 **Three difficulty levels** — Easy, Medium, and Hard
 - 🎨 **Dark & Light themes** with smooth UI transitions
@@ -60,12 +60,21 @@ TypeRacer Pro also provides dedicated pages and resources for users who want to 
 - [Typing Practice](https://typeracer-pro-web.vercel.app/typing-practice/)
 - [Typing Speed Calculator](https://typeracer-pro-web.vercel.app/typing-speed-calculator/)
 - [Typing Tips & Guides](https://typeracer-pro-web.vercel.app/blog/)
+- [About](https://typeracer-pro-web.vercel.app/about/)
+- [Privacy Policy](https://typeracer-pro-web.vercel.app/privacy/)
+- [Contact](https://typeracer-pro-web.vercel.app/contact/) — public GitHub issue form
 
 ### Blog Articles
 
 - [How to Improve Typing Speed: 10 Practical Tips](https://typeracer-pro-web.vercel.app/blog/how-to-improve-typing-speed/)
 - [What Is a Good Typing Speed? Average WPM Explained](https://typeracer-pro-web.vercel.app/blog/what-is-a-good-typing-speed/)
 - [What Is WPM? Words Per Minute Explained](https://typeracer-pro-web.vercel.app/blog/what-is-wpm/)
+- [Daily Typing Practice Plan](https://typeracer-pro-web.vercel.app/blog/daily-typing-practice/)
+- [Touch Typing for Beginners](https://typeracer-pro-web.vercel.app/blog/touch-typing-for-beginners/)
+- [Typing Accuracy](https://typeracer-pro-web.vercel.app/blog/typing-accuracy/)
+- [Typing Ergonomics](https://typeracer-pro-web.vercel.app/blog/typing-ergonomics/)
+- [Typing Practice for Kids](https://typeracer-pro-web.vercel.app/blog/typing-practice-for-kids/)
+- [Typing Practice for Programmers](https://typeracer-pro-web.vercel.app/blog/typing-practice-for-programmers/)
 
 ---
 
@@ -85,11 +94,16 @@ TypeRacer Pro also provides dedicated pages and resources for users who want to 
 ```text
 typeracer-pro/
 ├── index.html
+├── 404.html
+├── favicon.svg
 ├── style.css
 ├── script.js
 ├── robots.txt
 ├── sitemap.xml
 ├── vercel.json
+├── about/
+├── privacy/
+├── contact/
 ├── screenshots/
 │   ├── home-page.png
 │   ├── home-darktheme.png

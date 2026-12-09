@@ -813,6 +813,12 @@ a { cursor: pointer; text-decoration: none; color: inherit; }
   font-size:0.85rem; color:var(--accent2);
 }
 
+.article-table-wrap { overflow-x: auto; margin: 1.25rem 0; }
+.article-table { width: 100%; border-collapse: collapse; min-width: 500px; font-size: 0.9rem; }
+.article-table th, .article-table td { border: 1px solid var(--border); padding: 0.7rem 0.8rem; text-align: left; vertical-align: top; }
+.article-table th { background: var(--surface2); color: var(--text-primary); }
+.article-table td { color: var(--text-secondary); }
+
 /* ============================================
    FAQ SECTION
    ============================================ */

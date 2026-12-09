@@ -10,6 +10,9 @@
   <meta name="author" content="TypeRacer Pro" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <link rel="canonical" href="https://typeracer-pro-web.vercel.app/" />
+  <meta property="og:image" content="https://typeracer-pro-web.vercel.app/screenshots/home-page.png">
+  <meta property="og:image:alt" content="TypeRacer Pro typing test homepage">
+  <meta name="twitter:image" content="https://typeracer-pro-web.vercel.app/screenshots/home-page.png">
 
   <!-- ═══ GOOGLE SEARCH CONSOLE VERIFICATION ═══ -->
   <meta name="google-site-verification" content="u94Q-LPY9rlbLOCqkLbpNXLqDdMX69lBTEO2n5nx1cg" />
@@ -26,13 +29,13 @@
   <meta name="twitter:card"        content="summary_large_image" />
   <meta name="twitter:url"         content="https://typeracer-pro-web.vercel.app/" />
   <meta name="twitter:title"       content="TypeRacer Pro – Free Typing Speed Test" />
-  <meta name="twitter:description" content="Test your WPM in 30, 60 or 120 seconds. Easy, Medium & Hard modes. Free & instant." />
+  <meta name="twitter:description" content="Test your WPM in 30s, 60s, 120s, 5m or 10m. Free, instant results and accuracy feedback." />
 
   <!-- ═══ THEME & APP META ═══ -->
   <meta name="theme-color" content="#7c6af5" />
   <meta name="application-name" content="TypeRacer Pro" />
   <meta name="generator" content="TypeRacer Pro v1.0" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⌨️</text></svg>" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
   <!-- ═══ ADDITIONAL SEO META ═══ -->
   <meta name="rating" content="general" />
@@ -66,13 +69,13 @@
       "Words Per Minute (WPM) measurement",
       "Typing accuracy percentage",
       "Easy, Medium and Hard difficulty levels",
-      "30, 60 and 120 second test modes",
+      "30, 60, 120 second, 5 minute and 10 minute test modes",
       "Free 3D Bike Typing Race against AI riders",
       "Live race WPM, accuracy and personal best tracking",
       "Score history tracking",
       "Dark and Light mode"
     ],
-    "screenshot": "https://typeracer-pro-web.vercel.app/og-image.png",
+    "screenshot": "https://typeracer-pro-web.vercel.app/screenshots/home-page.png",
     "inLanguage": "en"
   }
   </script>
@@ -84,7 +87,7 @@
     "@type": "Organization",
     "name": "TypeRacer Pro",
     "url": "https://typeracer-pro-web.vercel.app/",
-    "logo": "https://typeracer-pro-web.vercel.app/og-image.png",
+    "logo": "https://typeracer-pro-web.vercel.app/screenshots/home-page.png",
     "description": "TypeRacer Pro provides a free, fast, and accurate online typing speed test for everyone."
   }
   </script>
@@ -197,8 +200,8 @@
         <li><a class="nav-link" href="/#test" data-page="test">Test</a></li>
         <li><a class="nav-link nav-link-race" href="/#race" data-page="race">🏍️ Bike Race <span class="nav-vip-pill">VIP</span></a></li>
         <li><a class="nav-link" href="/blog/">Blog</a></li>
-        <li><a class="nav-link" href="/#about" data-page="about">About</a></li>
-        <li><a class="nav-link" href="/#privacy" data-page="privacy">Privacy</a></li>
+        <li><a class="nav-link" href="/about/">About</a></li>
+        <li><a class="nav-link" href="/privacy/">Privacy</a></li>
       </ul>
 
       <!-- Right side controls -->
@@ -220,8 +223,9 @@
       <a class="mobile-link" href="/#test" data-page="test">Test</a>
       <a class="mobile-link mobile-link-race" href="/#race" data-page="race">🏍️ Bike Race <span class="nav-vip-pill">VIP</span></a>
       <a class="mobile-link" href="/blog/">Blog</a>
-      <a class="mobile-link" href="/#about" data-page="about">About</a>
-      <a class="mobile-link" href="/#privacy" data-page="privacy">Privacy</a>
+      <a class="mobile-link" href="/about/">About</a>
+      <a class="mobile-link" href="/privacy/">Privacy</a>
+      <a class="mobile-link" href="/contact/">Contact</a>
     </div>
   </nav>
 
@@ -247,9 +251,7 @@
           <button class="btn btn-vip btn-lg" data-page="race">
              🏍️ Play Bike Race
           </button>
-          <button class="btn btn-outline btn-lg" data-page="about">
-            Learn More
-          </button>
+          <a class="btn btn-outline btn-lg" href="/about/">Learn More</a>
         </div>
 
         <!-- Mini Stats -->
@@ -260,7 +262,7 @@
           </div>
           <div class="hero-stat-divider"></div>
           <div class="hero-stat">
-            <span class="hero-stat-value">3</span>
+            <span class="hero-stat-value">5</span>
             <span class="hero-stat-label">Time Modes</span>
           </div>
           <div class="hero-stat-divider"></div>
@@ -337,7 +339,7 @@
         <div class="feature-card">
           <div class="feature-icon">⏱️</div>
           <h3>Flexible Timers</h3>
-          <p>Choose 30s, 60s, or 120s mode depending on how long you want to practice.</p>
+          <p>Choose from 30s, 60s, 120s, 5m, or 10m depending on how long you want to practice.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon">📊</div>
@@ -440,8 +442,8 @@
         <article class="feature-card seo-card seo-card-cta" aria-labelledby="seo-cta">
           <div class="feature-icon">⚡</div>
           <h2 id="seo-cta">Improve Your Typing With TypeRacer Pro</h2>
-          <p>TypeRacer Pro gives you everything you need to build faster, more accurate typing habits — for free. Choose your time mode (30s, 60s, or 120s), pick a difficulty, and get instant feedback with live WPM, accuracy tracking, and a full results breakdown after every test.</p>
-          <p>Your last 10 results are saved automatically so you can see your progress over time. No account needed, no ads, and nothing sent to any server.</p>
+          <p>TypeRacer Pro gives you everything you need to build faster, more accurate typing habits — for free. Choose from five time modes (30s, 60s, 120s, 5m, or 10m), pick a difficulty, and get instant feedback with live WPM, accuracy tracking, and a full results breakdown after every test.</p>
+          <p>Your last 10 results are saved automatically so you can see your progress over time. No account needed, no ads, and typing history stays in browser storage.</p>
           <div class="seo-cta-action">
             <button class="btn btn-primary" data-page="test" aria-label="Start your free typing speed test">Start Your Free Typing Test →</button>
           </div>
@@ -513,7 +515,7 @@
               <span class="faq-arrow">▾</span>
             </button>
             <div class="faq-a" hidden>
-              <p>Your last 10 test results are stored in your browser's <strong>localStorage only</strong> — nothing is sent to any server. You can delete it anytime with the "Clear All" button.</p>
+              <p>Your last 10 test results are stored in your browser's <strong>localStorage only</strong> — typing history is not sent to the TypeRacer Pro application server. You can delete it anytime with the "Clear All" button.</p>
             </div>
           </div>
 
@@ -854,7 +856,7 @@
               <div class="step">
                 <div class="step-num">1</div>
                 <div class="step-text">
-                  <strong>Choose your time</strong> — Pick 30, 60, or 120 seconds.
+                  <strong>Choose your time</strong> — Pick 30 seconds, 60 seconds, 120 seconds, 5 minutes, or 10 minutes.
                 </div>
               </div>
               <div class="step">
@@ -958,17 +960,17 @@
     <div class="content-page content-page-narrow">
       <div class="page-hero">
         <h1>🔒 Privacy <span class="gradient-text">Policy</span></h1>
-        <p>Last updated: August 2026 · Simple, honest, and transparent.</p>
+        <p>Last updated: December 8, 2026 · Simple, honest, and transparent.</p>
       </div>
 
       <div class="privacy-cards">
 
         <div class="content-card">
           <h2>📋 Overview</h2>
-          <p>TypeRacer Pro is a client-side only web application. We take your privacy seriously. This policy explains what data we collect, how we use it, and your rights.</p>
+          <p>Typing results and theme preferences are stored locally in your browser. The site currently has no analytics or advertising tags. Read the <a href="/privacy/">full Privacy Policy</a> for information about local storage, hosting logs and third-party font requests.</p>
           <div class="privacy-highlight">
             <span>✅</span>
-            <strong>We do not collect, store, or transmit any personal data to any server.</strong>
+            <strong>Your typing history is stored in your browser and is not sent to the TypeRacer Pro application.</strong>
           </div>
         </div>
 
@@ -976,7 +978,7 @@
           <h2>💾 Data We Store Locally</h2>
           <p>TypeRacer Pro stores your typing test history in your browser's <strong>localStorage</strong>. This data:</p>
           <ul class="privacy-list">
-            <li>Stays on your device only — never sent to any server</li>
+            <li>Stays in your browser and is not sent to the TypeRacer Pro application server</li>
             <li>Includes: WPM score, accuracy, correct/incorrect words, test duration, and timestamp</li>
             <li>Is limited to your last 10 test results</li>
             <li>Can be deleted at any time using the "Clear All" button in the test page</li>
@@ -986,32 +988,31 @@
 
         <div class="content-card">
           <h2>🍪 Cookies</h2>
-          <p>TypeRacer Pro does <strong>not</strong> use cookies of any kind — no tracking cookies, no analytics cookies, no session cookies.</p>
-          <p>The only browser storage used is <code>localStorage</code> for your test history and theme preference, both of which are stored locally.</p>
+          <p>The site does not currently set analytics or advertising cookies. It uses <code>localStorage</code> for test history and theme preference; those values stay in your browser.</p>
         </div>
 
         <div class="content-card">
           <h2>📡 Third-Party Services</h2>
-          <p>TypeRacer Pro uses the following third-party services for fonts only:</p>
+          <p>TypeRacer Pro loads Google Fonts. The font provider may receive technical request information such as your IP address. The hosting provider may also process ordinary server request logs.</p>
           <ul class="privacy-list">
             <li><strong>Google Fonts</strong> — Loads the Inter font. Google may log font requests per their own privacy policy.</li>
           </ul>
-          <p>No analytics, advertising, tracking, or data collection services are used.</p>
+          <p>No analytics or advertising services are currently installed. Any future analytics or ads, including AdSense, will be disclosed in the full Privacy Policy before activation.</p>
         </div>
 
         <div class="content-card">
           <h2>👶 Children's Privacy</h2>
-          <p>TypeRacer Pro is safe for all ages. We do not knowingly collect any information from children or anyone else, as no personal data is collected at all.</p>
+          <p>The typing tools are designed for general audiences. Do not include personal or sensitive information in public messages. Browser storage and third-party requests are described in the standalone Privacy Policy.</p>
         </div>
 
         <div class="content-card">
           <h2>🔄 Changes to This Policy</h2>
-          <p>If this privacy policy changes, the updated version will be published here with a new date. Since we collect no data, changes are unlikely to affect users in any significant way.</p>
+          <p>If data practices change, the standalone Privacy Policy will be updated with a new date and details about the relevant providers, data and user choices.</p>
         </div>
 
         <div class="content-card">
           <h2>📬 Contact</h2>
-          <p>Have questions about this privacy policy? Since TypeRacer Pro is an open-source project with no backend, feel free to inspect the source code directly. All logic runs in your browser.</p>
+          <p>Have questions about this privacy policy? Use the public <a href="/contact/">contact form</a>. Do not include private or sensitive information in a public issue.</p>
         </div>
 
       </div>
@@ -1098,8 +1099,9 @@
             <a href="/" data-page="home">Home</a>
             <a href="/#test" data-page="test">Typing Test</a>
             <a href="/#race" data-page="race">Bike Typing Race</a>
-            <a href="/#about" data-page="about">About</a>
-            <a href="/#privacy" data-page="privacy">Privacy Policy</a>
+            <a href="/about/">About</a>
+            <a href="/privacy/">Privacy Policy</a>
+            <a href="/contact/">Contact</a>
           </div>
           <div class="footer-nav-col">
             <span class="footer-nav-heading">Test Modes</span>
@@ -1124,9 +1126,10 @@
         </nav>
       </div>
       <div class="footer-bottom">
-        <p class="footer-copy">© 2026 TypeRacerPro · Free &amp; Open Source · No data collected</p>
+        <p class="footer-copy">&copy; 2026 TypeRacer Pro &mdash; Free typing practice</p>
         <div class="footer-bottom-links">
-          <a href="/#privacy" data-page="privacy">Privacy</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="/contact/">Contact</a>
           
         </div>
       </div>

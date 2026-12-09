@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About TypeRacer Pro | Free Typing Practice</title>
+  <meta name="description" content="Learn about TypeRacer Pro, a free browser-based typing test and practice tool with five timed modes, accuracy feedback and a typing race.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://typeracer-pro-web.vercel.app/about/">
+  <meta name="twitter:title" content="About TypeRacer Pro | Free Typing Practice">
+  <meta name="twitter:description" content="Learn about TypeRacer Pro, a free browser-based typing test and practice tool with five timed modes, accuracy feedback and a typing race.">
+  <meta name="twitter:url" content="https://typeracer-pro-web.vercel.app/about/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://typeracer-pro-web.vercel.app/about/">
+  <meta property="og:title" content="About TypeRacer Pro">
+  <meta property="og:description" content="A free browser-based typing test and practice tool.">
+  <meta property="og:image" content="https://typeracer-pro-web.vercel.app/screenshots/home-page.png">
+  <meta property="og:image:alt" content="TypeRacer Pro typing test homepage">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://typeracer-pro-web.vercel.app/screenshots/home-page.png">
+  <meta name="theme-color" content="#7c6af5">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+</head>
+<body>
+  <div class="bg-blob blob1"></div><div class="bg-blob blob2"></div><div class="bg-blob blob3"></div>
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo" aria-label="TypeRacer Pro Home"><span class="logo-icon">⌨️</span><span class="logo-text">TypeRacer<span class="logo-accent">Pro</span></span></a>
+      <ul class="nav-links">
+        <li><a class="nav-link" href="/">Home</a></li><li><a class="nav-link" href="/#test">Test</a></li>
+        <li><a class="nav-link" href="/bike-race/">🏍️ Bike Race</a></li><li><a class="nav-link" href="/blog/">Blog</a></li>
+        <li><a class="nav-link active" href="/about/">About</a></li><li><a class="nav-link" href="/privacy/">Privacy</a></li>
+      </ul>
+      <div class="nav-controls"><button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme"><span id="theme-icon">🌙</span></button><button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button></div>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <a class="mobile-link" href="/">Home</a><a class="mobile-link" href="/#test">Test</a><a class="mobile-link" href="/bike-race/">🏍️ Bike Race</a>
+      <a class="mobile-link" href="/blog/">Blog</a><a class="mobile-link active" href="/about/">About</a><a class="mobile-link" href="/privacy/">Privacy</a><a class="mobile-link" href="/contact/">Contact</a>
+    </div>
+  </nav>
+  <main class="content-page content-page-narrow" style="padding-top:calc(var(--nav-h) + 2rem)">
+    <header class="page-hero"><h1>About <span class="gradient-text">TypeRacer Pro</span></h1><p>A practical, browser-based place to measure and build typing skills.</p></header>
+    <article class="content-card">
+      <h2>What this site offers</h2>
+      <p>TypeRacer Pro is a free typing practice project for students, writers, developers and anyone who uses a keyboard. The timed test reports words per minute (WPM) and accuracy, while difficulty options let you work with different kinds of text. Five test lengths—30 seconds, 60 seconds, 120 seconds, 5 minutes and 10 minutes—support both quick checks and longer practice.</p>
+      <p>You can also practise with the browser-based Bike Typing Race and use the guides in the <a href="/blog/" style="color:var(--accent2)">typing blog</a>. No account is needed to use the test.</p>
+      <h2>How to use it</h2>
+      <ol class="tips-list">
+        <li>Choose a test length and text difficulty that feel manageable.</li>
+        <li>Type at a controlled pace; pay attention to accuracy as well as WPM.</li>
+        <li>Review your result and practise one recurring weak spot at a time.</li>
+      </ol>
+      <p>Test results and theme preference are kept in browser storage on your device. Read the <a href="/privacy/" style="color:var(--accent2)">Privacy Policy</a> for details about local storage and third-party font requests.</p>
+    </article>
+    <p class="about-cta"><a class="btn btn-primary btn-lg" href="/#test">Start a typing test →</a></p>
+  </main>
+  <footer class="footer" role="contentinfo"><div class="footer-inner"><div class="footer-top"><div class="footer-brand"><div class="footer-logo"><span>⌨️</span><span>TypeRacer<span class="logo-accent">Pro</span></span></div><p class="footer-tagline">Free online typing practice and bike racing.</p></div><nav class="footer-nav" aria-label="Footer navigation"><div class="footer-nav-col"><span class="footer-nav-heading">Pages</span><a href="/">Home</a><a href="/blog/">Blog</a><a href="/about/">About</a></div><div class="footer-nav-col"><span class="footer-nav-heading">Information</span><a href="/privacy/">Privacy Policy</a><a href="/contact/">Contact</a></div></nav></div><div class="footer-bottom"><p class="footer-copy">© 2026 TypeRacer Pro</p></div></div></footer>
+  <script>
+    const root = document.documentElement;
+    const themeIcon = document.getElementById('theme-icon');
+    const theme = localStorage.getItem('typeracer_theme') || 'dark';
+    root.setAttribute('data-theme', theme);
+    themeIcon.textContent = theme === 'dark' ? '🌙' : '☀️';
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('typeracer_theme', next);
+      themeIcon.textContent = next === 'dark' ? '🌙' : '☀️';
+    });
+    const hamburger = document.getElementById('hamburger');
+    const menu = document.getElementById('mobile-menu');
+    hamburger.addEventListener('click', () => {
+      const isOpen = menu.classList.toggle('open');
+      hamburger.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', String(isOpen));
+    });
+    document.addEventListener('click', event => {
+      if (!hamburger.contains(event.target) && !menu.contains(event.target)) {
+        menu.classList.remove('open');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      }
+    });
+  </script>
+</body>
+</html>

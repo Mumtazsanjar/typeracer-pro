@@ -8,6 +8,10 @@
   <meta name="author" content="TypeRacer Pro" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <link rel="canonical" href="https://typeracer-pro-web.vercel.app/bike-race/" />
+  <meta name="twitter:url" content="https://typeracer-pro-web.vercel.app/bike-race/">
+  <meta property="og:image" content="https://typeracer-pro-web.vercel.app/screenshots/home-page.png">
+  <meta property="og:image:alt" content="TypeRacer Pro typing test homepage">
+  <meta name="twitter:image" content="https://typeracer-pro-web.vercel.app/screenshots/home-page.png">
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://typeracer-pro-web.vercel.app/bike-race/" />
   <meta property="og:title" content="Bike Typing Race Online – TypeRacer Pro" />
@@ -17,7 +21,7 @@
   <meta name="twitter:title" content="Bike Typing Race Online – TypeRacer Pro" />
   <meta name="twitter:description" content="Type fast, clear roadblocks and reach the finish line first." />
   <meta name="theme-color" content="#7c6af5" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏍️</text></svg>" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="../style.css" />
@@ -101,10 +105,11 @@
         <li><a class="nav-link" href="/#test">Test</a></li>
         <li><a class="nav-link active nav-link-race" href="/bike-race/">🏍️ Bike Race</a></li>
         <li><a class="nav-link" href="/blog/">Blog</a></li>
-        <li><a class="nav-link" href="/#about">About</a></li>
+        <li><a class="nav-link" href="/about/">About</a></li>
       </ul>
-      <div class="nav-controls"><button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme"><span class="theme-icon" id="theme-icon">🌙</span></button></div>
+      <div class="nav-controls"><button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme"><span class="theme-icon" id="theme-icon">🌙</span></button><button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button></div>
     </div>
+    <div class="mobile-menu" id="mobile-menu"><a class="mobile-link" href="/">Home</a><a class="mobile-link" href="/#test">Test</a><a class="mobile-link active" href="/bike-race/">&#127949;&#65039; Bike Race</a><a class="mobile-link" href="/blog/">Blog</a><a class="mobile-link" href="/about/">About</a><a class="mobile-link" href="/privacy/">Privacy</a><a class="mobile-link" href="/contact/">Contact</a></div>
   </nav>
 
   <main style="padding-top: var(--nav-h);">
@@ -160,7 +165,7 @@
         </article>
         <article class="feature-card seo-card seo-card-cta">
           <h3>Continue with the full typing test</h3>
-          <p>Use the standard timed typing test to compare WPM and accuracy across 30, 60 and 120 second sessions.</p>
+          <p>Use the standard timed typing test to compare WPM and accuracy across 30-second, 60-second, 120-second, 5-minute and 10-minute sessions.</p>
           <div class="seo-cta-action"><a href="/#test" class="btn btn-primary btn-lg">Start the Typing Test →</a></div>
         </article>
       </div>
@@ -172,7 +177,7 @@
       <div class="footer-top">
         <div class="footer-brand"><div class="footer-logo"><span>⌨️</span><span>TypeRacer<span class="logo-accent">Pro</span></span></div><p class="footer-tagline">Free online typing practice and bike racing.</p></div>
         <nav class="footer-nav" aria-label="Footer navigation">
-          <div class="footer-nav-col"><span class="footer-nav-heading">Pages</span><a href="/">Home</a><a href="/#test">Typing Test</a><a href="/bike-race/">Bike Typing Race</a><a href="/blog/">Blog</a></div>
+          <div class="footer-nav-col"><span class="footer-nav-heading">Pages</span><a href="/">Home</a><a href="/#test">Typing Test</a><a href="/bike-race/">Bike Typing Race</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/privacy/">Privacy Policy</a><a href="/contact/">Contact</a></div>
           <div class="footer-nav-col"><span class="footer-nav-heading">Resources</span><a href="/typing-speed-test/">Typing Speed Test</a><a href="/wpm-test/">WPM Test</a><a href="/typing-practice/">Typing Practice</a><a href="/typing-speed-calculator/">WPM Calculator</a></div>
         </nav>
       </div>
@@ -192,5 +197,5 @@
       if (icon) icon.textContent = next === 'dark' ? '🌙' : '☀️';
     });
   </script>
-</body>
+<script>const hamburger=document.getElementById("hamburger");const menu=document.getElementById("mobile-menu");hamburger.addEventListener("click",()=>{const open=menu.classList.toggle("open");hamburger.classList.toggle("open",open);hamburger.setAttribute("aria-expanded",String(open))});document.addEventListener("click",event=>{if(!hamburger.contains(event.target)&&!menu.contains(event.target)){menu.classList.remove("open");hamburger.classList.remove("open");hamburger.setAttribute("aria-expanded","false")}});</script></body>
 </html>
