@@ -297,6 +297,7 @@ let state = {
   currentWordIndex: 0,
   currentLetterIndex: 0,
   correctWords: 0,
+  correctChars: 0,
   incorrectWords: 0,
   totalKeystrokes: 0,
   correctKeystrokes: 0,
@@ -304,6 +305,7 @@ let state = {
   isFinished: false,
   timer: 30,
   selectedTime: 30,
+  startTime: null,
   intervalId: null,
   streak: 0,
   difficulty: 'easy',
@@ -348,12 +350,14 @@ function init(newText = true) {
   state.currentWordIndex   = 0;
   state.currentLetterIndex = 0;
   state.correctWords       = 0;
+  state.correctChars       = 0;
   state.incorrectWords     = 0;
   state.totalKeystrokes    = 0;
   state.correctKeystrokes  = 0;
   state.isRunning          = false;
   state.isFinished         = false;
   state.timer              = state.selectedTime;
+  state.startTime          = null;
   state.streak             = 0;
 
   $wpm.textContent             = '0';
@@ -381,6 +385,44 @@ function getRandomText() {
   const text = available[Math.floor(Math.random() * available.length)];
   state.usedTexts[state.difficulty].push(text);
   return text;
+}
+
+function appendPassage() {
+  const passageWords = getRandomText().split(' ');
+  const firstIndex = state.words.length;
+  const previousWord = $textDisplay.querySelector(`[data-index="${firstIndex - 1}"]`);
+
+  if (previousWord) {
+    const space = document.createElement('span');
+    space.classList.add('letter', 'space-letter');
+    space.textContent = ' ';
+    previousWord.appendChild(space);
+  }
+
+  state.words.push(...passageWords);
+  state.currentText += ' ' + passageWords.join(' ');
+
+  passageWords.forEach((word, index) => {
+    const wordIndex = firstIndex + index;
+    const wordEl = document.createElement('span');
+    wordEl.classList.add('word');
+    wordEl.dataset.index = wordIndex;
+
+    [...word].forEach(char => {
+      const el = document.createElement('span');
+      el.classList.add('letter');
+      el.textContent = char;
+      wordEl.appendChild(el);
+    });
+
+    $textDisplay.appendChild(wordEl);
+    if (wordIndex < state.words.length - 1) {
+      const space = document.createElement('span');
+      space.classList.add('letter', 'space-letter');
+      space.textContent = ' ';
+      wordEl.appendChild(space);
+    }
+  });
 }
 
 // ── Build a long combined text for 5m / 10m modes
@@ -462,40 +504,46 @@ function formatTimer(secs) {
 function startTimer() {
   if (state.intervalId) return;
   state.isRunning = true;
+  state.startTime = Date.now();
 
   state.intervalId = setInterval(() => {
-    state.timer--;
-    $timerEl.textContent = formatTimer(state.timer);
+    const elapsedMs = Date.now() - state.startTime;
+    const elapsedSeconds = elapsedMs / 1000;
+    const remaining = Math.max(0, state.selectedTime - elapsedSeconds);
+    const displayRemaining = Math.ceil(remaining);
+    if (displayRemaining !== state.timer) pulseStat('timer-card');
+    state.timer = displayRemaining;
+    $timerEl.textContent = formatTimer(displayRemaining);
 
     // Dynamic warning thresholds — scale with test length
     const warnAt   = Math.min(20, Math.round(state.selectedTime * 0.1));
     const dangerAt = Math.min(10, Math.round(state.selectedTime * 0.05));
 
-    if (state.timer <= dangerAt) {
+    if (remaining <= dangerAt) {
       $timerEl.classList.add('timer-danger');
       $timerEl.classList.remove('timer-warning');
-    } else if (state.timer <= warnAt) {
+    } else if (remaining <= warnAt) {
       $timerEl.classList.add('timer-warning');
     }
 
-    pulseStat('timer-card');
     updateLiveStats();
 
-    if (state.timer <= 0) endTest();
-  }, 1000);
+    if (remaining <= 0) endTest();
+  }, 250);
 }
 
 // ── Update WPM / Accuracy while running
 function updateLiveStats() {
-  const elapsed = state.selectedTime - state.timer;
-  if (elapsed === 0) return;
-  $wpm.textContent = Math.round((state.correctWords / elapsed) * 60);
-
-  // Live accuracy = correct words out of all submitted words
-  const totalSubmitted = state.correctWords + state.incorrectWords;
-  $accuracy.textContent = totalSubmitted > 0
-    ? Math.round((state.correctWords / totalSubmitted) * 100)
+  if (!state.startTime) return;
+  const elapsedMs = Math.min(Date.now() - state.startTime, state.selectedTime * 1000);
+  const minutes = Math.max(elapsedMs / 60000, 1 / 60);
+  const progress = Math.min(100, Math.round((elapsedMs / (state.selectedTime * 1000)) * 100));
+  $wpm.textContent = Math.round((state.correctChars / 5) / minutes);
+  $accuracy.textContent = state.totalKeystrokes
+    ? Math.round((state.correctKeystrokes / state.totalKeystrokes) * 100)
     : 100;
+  $progressBar.style.width = progress + '%';
+  $progressLabel.textContent = progress + '%';
 }
 
 // ── Input Handler
@@ -518,22 +566,30 @@ $input.addEventListener('input', () => {
   // ── Space detected → submit current word
   if (typed.endsWith(' ') || typed.includes(' ')) {
     const word = typed.trim();
+    if (!state.isRunning) startTimer();
 
     // Don't submit if nothing typed yet
     if (word.length === 0) {
+      state.totalKeystrokes++;
       _processingSpace = true;
       $input.value = '';
       _processingSpace = false;
+      state.currentLetterIndex = 0;
+      updateLiveStats();
       return;
     }
 
-    // Start timer on first submission if not yet running
-    if (!state.isRunning) startTimer();
-
     const current = state.words[state.currentWordIndex];
+    for (let i = state.currentLetterIndex; i < word.length; i++) {
+      state.totalKeystrokes++;
+      if (word[i] === current[i]) state.correctKeystrokes++;
+    }
+    state.totalKeystrokes++;
 
     if (word === current) {
       state.correctWords++;
+      state.correctChars += current.length + 1;
+      state.correctKeystrokes++;
       state.streak++;
       markWordCorrect(state.currentWordIndex);
     } else {
@@ -553,16 +609,9 @@ $input.addEventListener('input', () => {
     $input.value = '';
     _processingSpace = false;
 
-    const progress = Math.round((state.currentWordIndex / state.words.length) * 100);
-    $progressBar.style.width   = progress + '%';
-    $progressLabel.textContent = progress + '%';
+    if (state.words.length - state.currentWordIndex < 10) appendPassage();
 
     updateLiveStats();
-
-    if (state.currentWordIndex >= state.words.length) {
-      endTest();
-      return;
-    }
     updateCursor();
     return;
   }
@@ -572,9 +621,14 @@ $input.addEventListener('input', () => {
   if (!state.isRunning && typed.length > 0) startTimer();
 
   const current = state.words[state.currentWordIndex];
+  for (let i = state.currentLetterIndex; i < typed.length; i++) {
+    state.totalKeystrokes++;
+    if (typed[i] === current[i]) state.correctKeystrokes++;
+  }
   highlightLetters(state.currentWordIndex, typed);
 
   state.currentLetterIndex = typed.length;
+  updateLiveStats();
   updateCursor();
 });
 
@@ -636,13 +690,13 @@ function endTest() {
   state.isFinished = true;
   $input.disabled  = true;
 
-  const elapsed  = state.selectedTime - Math.max(state.timer, 0);
-  const finalWpm = elapsed > 0 ? Math.round((state.correctWords / elapsed) * 60) : state.correctWords;
-
-  // Accuracy = correct words out of all submitted words (correct + incorrect)
-  const totalSubmitted = state.correctWords + state.incorrectWords;
-  const finalAcc = totalSubmitted > 0
-    ? Math.round((state.correctWords / totalSubmitted) * 100)
+  const elapsedMs = state.startTime
+    ? Math.min(Date.now() - state.startTime, state.selectedTime * 1000)
+    : 0;
+  const minutes = Math.max(elapsedMs / 60000, 1 / 60);
+  const finalWpm = Math.round((state.correctChars / 5) / minutes);
+  const finalAcc = state.totalKeystrokes
+    ? Math.round((state.correctKeystrokes / state.totalKeystrokes) * 100)
     : 100;
 
   $wpm.textContent           = finalWpm;
@@ -673,7 +727,7 @@ function showResults(wpm, acc) {
 }
 
 function getRating(wpm) {
-  if (wpm >= 100) return { label:'⚡ Expert',        cls:'expert',       message:"Incredible! You're in the top 1% of typists worldwide!" };
+  if (wpm >= 100) return { label:'⚡ Expert',        cls:'expert',       message:"Incredible! Expert-level typing speed." };
   if (wpm >=  70) return { label:'🚀 Professional',  cls:'professional', message:"Outstanding! You type faster than most professionals." };
   if (wpm >=  50) return { label:'🔥 Fast',           cls:'fast',         message:"Great speed! You're well above the average typist." };
   if (wpm >=  35) return { label:'✅ Good',           cls:'good',         message:"Good job! Slightly above average. Keep it up!" };
@@ -846,7 +900,7 @@ document.querySelectorAll('.time-tab').forEach(tab => {
     tab.classList.add('active');
     state.selectedTime = parseInt(tab.dataset.time);
     $timerEl.textContent = formatTimer(state.selectedTime);
-    resetTest(false);
+    resetTest(true);
   });
 });
 
